@@ -54,7 +54,7 @@ export const SelectWidget: FunctionComponent<WidgetProps> = ({
     onBlur(id, next);
   };
 
-  const display = getRjsfDisplayOption(options, SELECT_DISPLAYS);
+  const display = getRjsfDisplayOption({ options, allowed: SELECT_DISPLAYS });
   // An empty option ({ const: "" }, the "no answer yet" templates start with) draws no button or chip:
   // tapping the selected one again is how the answer is cleared.
   const choiceOptions = selectOptions.filter((opt) => opt.value !== '');

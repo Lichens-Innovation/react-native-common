@@ -49,7 +49,7 @@ export const MultiSelectWidget: FunctionComponent<WidgetProps> = ({
     [onChange, onBlur, id]
   );
 
-  if (getRjsfDisplayOption(options, MULTI_SELECT_DISPLAYS)) {
+  if (getRjsfDisplayOption({ options, allowed: MULTI_SELECT_DISPLAYS })) {
     const maxItems = typeof schema?.maxItems === 'number' ? schema.maxItems : Infinity;
     const isFull = arrValue.length >= maxItems;
 

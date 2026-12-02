@@ -19,8 +19,9 @@ const isOutside = (value: number, { minimum, maximum }: CounterBounds): boolean 
 
 /**
  * The value one step of `delta` away from `current`, or undefined when that step would leave the
- * schema's bounds. An empty field counts from 0, so + gives 1 and − gives −1; when that first step
- * lands outside the bounds (a 3-to-5 scale), it starts on the nearest bound instead.
+ * schema's bounds. An empty field counts from 0, so + gives 1 and − gives −1, except that + starts on
+ * a minimum above 1 (3 on a 3-to-5 scale) and − on a maximum below −1. Any other first step outside
+ * the bounds (+ under a maximum of 0) is refused like every other step.
  */
 export const stepCounterValue = (
   current: number | undefined,

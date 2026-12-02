@@ -150,15 +150,16 @@ export const NumberWidget: FunctionComponent<WidgetProps> = ({
     onBlur(id, value);
   };
 
-  if (getRjsfDisplayOption(options, COUNTER_DISPLAY)) {
+  if (getRjsfDisplayOption({ options, allowed: COUNTER_DISPLAY })) {
     const bounds: CounterBounds = { minimum: schema?.minimum, maximum: schema?.maximum };
     const current = parseNumberText(localText);
 
     const handleStep = (delta: 1 | -1) => {
       const next = stepCounterValue(current, delta, bounds);
       if (isNullish(next)) return;
+      // No live publish: a tap is one change, not a burst of keystrokes, and with no focus there is no
+      // blur to hand the field back to rjsf, so a published value would outlive an rjsf reset.
       setLocalText(String(next));
-      publishLive(next);
       onChange(next);
       onBlur(id, next);
     };
