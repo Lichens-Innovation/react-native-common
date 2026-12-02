@@ -1,9 +1,10 @@
 import { createRjsfValidator, translateRjsfString } from '@lichens-innovation/ts-common/rjsf';
 import type { FormProps, IChangeEvent } from '@rjsf/core';
+import type Form from '@rjsf/core';
 import { getDefaultRegistry } from '@rjsf/core';
 import type { RJSFSchema } from '@rjsf/utils';
 import { i18n } from 'i18next';
-import type { FunctionComponent } from 'react';
+import type { FormEvent, FunctionComponent, Ref } from 'react';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -83,6 +84,22 @@ export type RjsfPaperRendererProps = Omit<
   fields?: FormFields;
   submitButtonAbsolutePosition?: boolean;
   submitButtonOverrideLabel?: string | null;
+  /**
+   * The rjsf Form itself (React 19 passes `ref` as a prop; it reaches Form through `...rest`). A screen
+   * with its own submit button outside the form calls `submitRjsfForm` on it.
+   */
+  ref?: Ref<Form<FormData, RJSFSchema>>;
+};
+
+/** The stand-in for the web submit event rjsf's `onSubmit` expects; React Native has no form element. */
+const NATIVE_SUBMIT_EVENT = { preventDefault: () => {}, persist: () => {} };
+
+/**
+ * Submits `form` as its own submit button would: validation runs, then `onSubmit` or `onError`. For a
+ * screen that hides rjsf's button (`ui:submitButtonOptions.norender`) and draws its own.
+ */
+export const submitRjsfForm = (form: Form<FormData, RJSFSchema> | null | undefined): void => {
+  form?.onSubmit(NATIVE_SUBMIT_EVENT as unknown as FormEvent);
 };
 
 export const RjsfPaperRenderer: FunctionComponent<RjsfPaperRendererProps> = ({
