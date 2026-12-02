@@ -188,6 +188,12 @@
     "reset": "Réinitialiser",
     "restore": "Restaurer",
     "retry": "Réessayer",
+    "rjsf": {
+      "counter": {
+        "decrease": "Diminuer",
+        "increase": "Augmenter"
+      }
+    },
     "save": "Sauvegarder",
     "saved": "Les données ont été sauvegardées.",
     "savedChanges": "Modifications sauvegardées avec succès",

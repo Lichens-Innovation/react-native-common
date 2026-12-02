@@ -188,6 +188,12 @@
     "reset": "Reset",
     "restore": "Restore",
     "retry": "Retry",
+    "rjsf": {
+      "counter": {
+        "decrease": "Decrease",
+        "increase": "Increase"
+      }
+    },
     "save": "Save",
     "saved": "Data has been saved.",
     "savedChanges": "Changes saved successfully",

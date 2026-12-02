@@ -1,6 +1,7 @@
-import { isBlank } from '@lichens-innovation/ts-common';
+import { isBlank, isNullish } from '@lichens-innovation/ts-common';
 import {
   getRjsfDisplayLabel,
+  getRjsfDisplayOption,
   getRjsfLabelColor,
   hasRjsfErrors,
   toStringOrEmpty,
@@ -14,12 +15,21 @@ import { OutlinedFieldStandIn } from '../../outlined-field-stand-in';
 import { useAppTheme } from '../../../theme';
 import { mergeLabelColorTheme } from '../label-color-theme';
 import { useRootFormDataStore } from '../root-form-data-context';
+import { NumberCounter, stepCounterValue, type CounterBounds } from './number-counter';
 
 // Reject keystrokes that would produce an invalid number-in-progress, so a
 // valid intermediate state ("1.", "-", "") is allowed but "1.2.3" is not.
 // Both "." and "," accepted — FR iOS decimal-pad emits ",".
 const INTEGER_PATTERN = /^-?\d*$/;
 const FLOAT_PATTERN = /^-?\d*[.,]?\d*$/;
+
+const COUNTER_DISPLAY = ['counter'] as const;
+
+/** The number a regex-valid text holds, or undefined for an empty or digitless one ("-", ","). */
+const parseNumberText = (text: string): number | undefined => {
+  if (isBlank(text) || !/\d/.test(text)) return undefined;
+  return parseFloat(text.replace(',', '.'));
+};
 
 export const NumberWidget: FunctionComponent<WidgetProps> = ({
   id,
@@ -102,13 +112,13 @@ export const NumberWidget: FunctionComponent<WidgetProps> = ({
 
     // Digitless intermediates ("-", ".", ",") are regex-valid mid-type states
     // but don't parse to a number — treat as empty, keep the text visible.
-    if (isBlank(text) || !/\d/.test(text)) {
+    const floatValue = parseNumberText(text);
+    if (isNullish(floatValue)) {
       publishLive(options?.emptyValue);
       onChange(options?.emptyValue);
       return;
     }
 
-    const floatValue = parseFloat(text.replace(',', '.'));
     if (Number.isNaN(floatValue)) {
       logger.error('[NumberWidget]: parseFloat returned NaN for regex-valid text', { text });
       return;
@@ -128,6 +138,50 @@ export const NumberWidget: FunctionComponent<WidgetProps> = ({
   const inputMode = undefined;
 
   const unit = options?.unit as string | undefined;
+
+  const handleFocus = () => {
+    isFocusedRef.current = true;
+    onFocus(id, value);
+  };
+
+  const handleBlur = () => {
+    isFocusedRef.current = false;
+    if (isTopLevelField) store.clearLiveValue(id);
+    onBlur(id, value);
+  };
+
+  if (getRjsfDisplayOption(options, COUNTER_DISPLAY)) {
+    const bounds: CounterBounds = { minimum: schema?.minimum, maximum: schema?.maximum };
+    const current = parseNumberText(localText);
+
+    const handleStep = (delta: 1 | -1) => {
+      const next = stepCounterValue(current, delta, bounds);
+      if (isNullish(next)) return;
+      setLocalText(String(next));
+      publishLive(next);
+      onChange(next);
+      onBlur(id, next);
+    };
+
+    return (
+      <NumberCounter
+        label={displayLabel}
+        labelColor={getRjsfLabelColor(options)}
+        text={localText}
+        unit={unit}
+        placeholder={placeholder}
+        keyboardType={keyboardType}
+        canDecrease={!isNullish(stepCounterValue(current, -1, bounds))}
+        canIncrease={!isNullish(stepCounterValue(current, 1, bounds))}
+        locked={Boolean(disabled || readonly)}
+        hasError={hasError}
+        onChangeText={handleChangeText}
+        onStep={handleStep}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+      />
+    );
+  }
 
   if (!used && !disabled && isBlank(localText)) {
     return (
@@ -166,15 +220,8 @@ export const NumberWidget: FunctionComponent<WidgetProps> = ({
       keyboardType={keyboardType}
       inputMode={inputMode}
       onChangeText={handleChangeText}
-      onBlur={() => {
-        isFocusedRef.current = false;
-        if (isTopLevelField) store.clearLiveValue(id);
-        onBlur(id, value);
-      }}
-      onFocus={() => {
-        isFocusedRef.current = true;
-        onFocus(id, value);
-      }}
+      onBlur={handleBlur}
+      onFocus={handleFocus}
       error={hasError}
       style={styles.input}
       outlineColor={theme.colors.outline}

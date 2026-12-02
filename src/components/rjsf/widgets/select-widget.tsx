@@ -1,8 +1,10 @@
 import {
   getRjsfDisplayLabel,
+  getRjsfDisplayOption,
   getRjsfLabelColor,
   hasRjsfErrors,
   mapEnumOptions,
+  RJSF_MAX_BUTTON_OPTIONS,
   toStringOrUndefined,
 } from '@lichens-innovation/ts-common/rjsf';
 import type { WidgetProps } from '@rjsf/utils';
@@ -10,6 +12,10 @@ import { useCallback, useMemo, type FunctionComponent } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { DropDownSelector } from '../../../components/drop-down-selector/drop-down-selector';
 import { useAppTheme } from '../../../theme';
+import { ChoiceButtons } from './choice-buttons';
+import { ChoiceChips } from './choice-chips';
+
+const SELECT_DISPLAYS = ['buttons', 'chips'] as const;
 
 export const SelectWidget: FunctionComponent<WidgetProps> = ({
   id,
@@ -31,6 +37,7 @@ export const SelectWidget: FunctionComponent<WidgetProps> = ({
   const labelColor = getRjsfLabelColor(options);
   const selectOptions = useMemo(() => mapEnumOptions(options), [options]);
   const strValue = toStringOrUndefined(value);
+  const isLocked = Boolean(disabled || readonly);
 
   const handleChange = useCallback(
     (code: string) => {
@@ -40,6 +47,47 @@ export const SelectWidget: FunctionComponent<WidgetProps> = ({
     [onChange, onBlur, id]
   );
 
+  // Buttons and chips: tapping the selected option again clears the answer.
+  const handleToggle = (code: string) => {
+    const next = code === strValue ? undefined : code;
+    onChange(next);
+    onBlur(id, next);
+  };
+
+  const display = getRjsfDisplayOption(options, SELECT_DISPLAYS);
+  // An empty option ({ const: "" }, the "no answer yet" templates start with) draws no button or chip:
+  // tapping the selected one again is how the answer is cleared.
+  const choiceOptions = selectOptions.filter((opt) => opt.value !== '');
+
+  if (display === 'buttons' && choiceOptions.length <= RJSF_MAX_BUTTON_OPTIONS) {
+    return (
+      <ChoiceButtons
+        label={displayLabel}
+        labelColor={labelColor}
+        options={choiceOptions}
+        value={strValue}
+        disabled={isLocked}
+        hasError={hasError}
+        onSelect={handleToggle}
+      />
+    );
+  }
+
+  if (display === 'chips') {
+    return (
+      <ChoiceChips
+        label={displayLabel}
+        labelColor={labelColor}
+        options={choiceOptions}
+        selected={strValue === undefined ? [] : [strValue]}
+        single
+        disabled={isLocked}
+        hasError={hasError}
+        onToggle={handleToggle}
+      />
+    );
+  }
+
   return (
     <View style={styles.widgetBlock}>
       <DropDownSelector
@@ -48,7 +96,7 @@ export const SelectWidget: FunctionComponent<WidgetProps> = ({
         onChange={handleChange}
         options={selectOptions}
         placeholder={placeholder}
-        disabled={disabled || readonly}
+        disabled={isLocked}
         isError={hasError}
         labelColor={labelColor}
       />
