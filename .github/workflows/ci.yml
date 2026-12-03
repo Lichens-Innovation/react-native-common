@@ -38,24 +38,10 @@ jobs:
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: echo "$PR_TITLE" | bunx --no-install commitlint
 
-      # coding-guide check: ESLint + knip + comments + jscpd, honoring .coding-guide/snooze.json
-      - name: Lint (coding-guide)
-        run: bun run lint
-
-      - name: Format check
-        run: bun run format:check
-
-      - name: Lint package.json
-        run: bun run lint:package
-
-      - name: Unused files, dependencies and exports
-        run: bun run lint:unused
-
-      - name: Typecheck
-        run: bun run typecheck
-
-      - name: Unit tests with coverage threshold
-        run: bun run test:coverage --ci
+      # Single source of truth shared with the pre-push hook and the update-dependencies skill:
+      # lint, format, package.json lint, knip, typecheck, tests with coverage threshold, build
+      - name: Verify
+        run: bun run verify
 
       - name: Upload coverage report
         if: always()
@@ -64,9 +50,6 @@ jobs:
           name: coverage
           path: coverage/lcov-report
           retention-days: 7
-
-      - name: Build
-        run: bun run build
 
       - name: Upload build output
         uses: actions/upload-artifact@v7

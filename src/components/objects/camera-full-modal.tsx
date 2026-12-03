@@ -1,5 +1,4 @@
 import * as ExpoCamera from 'expo-camera';
-import React from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
 import { AppModal } from '../modal/app-modal';
 import { CameraBottomControls } from './camera/camera-bottom-controls';

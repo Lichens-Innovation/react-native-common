@@ -1,5 +1,5 @@
 import { BarcodeScanningResult } from 'expo-camera';
-import React, { FunctionComponent, useEffect, useState } from 'react';
+import { FunctionComponent, useEffect, useState } from 'react';
 import { DialogCloseOnly, DialogCloseOnlyProps } from '../dialogs/dialog-close-only';
 import { BarcodeScanner } from './barcode-scanner';
 import { getPermissionMessage, requestCameraPermissions } from './barcode-scanner.utils';

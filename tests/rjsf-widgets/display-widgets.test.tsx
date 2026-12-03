@@ -267,6 +267,6 @@ describe('ImageVideoGalleryWidget', () => {
     await renderWidget(ImageVideoGalleryWidget, { value: [], disabled, readonly });
 
     // assert
-    screen.getAllByLabelText(CAPTURE_ICON).forEach((button) => expect(button).toBeDisabled());
+    screen.getAllByRole('button', { name: CAPTURE_ICON }).forEach((button) => expect(button).toBeDisabled());
   });
 });

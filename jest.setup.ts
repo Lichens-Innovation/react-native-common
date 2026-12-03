@@ -100,3 +100,20 @@ jest.mock('react-native-wifi-reborn', () => mockEveryExportAsJestFn());
 jest.mock('react-native-zeroconf', () => mockEveryExportAsJestFn());
 jest.mock('react-native-volume-manager', () => mockEveryExportAsJestFn());
 jest.mock('react-native-webview', () => mockEveryExportAsJestFn());
+
+const initTestI18nextForUseTranslation = () => {
+  const testI18next = require('i18next') as typeof import('i18next').default;
+  const { initReactI18next } = require('react-i18next') as typeof import('react-i18next');
+  void testI18next
+    .createInstance()
+    .use(initReactI18next)
+    .init({
+      lng: 'fr', // library DEFAULT_LANGUAGE: locale-dependent widgets format as fr habit-hooks-disable non-essential-comment
+      resources: {},
+      initAsync: false,
+      nsSeparator: false, // missing keys render verbatim ("common:close"), as tests assert habit-hooks-disable non-essential-comment
+      keySeparator: false,
+      interpolation: { escapeValue: false },
+    });
+};
+initTestI18nextForUseTranslation();

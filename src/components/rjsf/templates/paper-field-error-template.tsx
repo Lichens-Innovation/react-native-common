@@ -4,6 +4,16 @@ import { StyleSheet, View } from 'react-native';
 import { Text } from 'react-native-paper';
 import { useAppTheme } from '../../../theme/theme.index';
 
+// validators may report the same message twice: suffix repeats with their occurrence count to keep keys unique habit-hooks-disable non-essential-comment
+const toKeyedMessages = (messages: string[]) => {
+  const occurrences = new Map<string, number>();
+  return messages.map((message) => {
+    const occurrence = occurrences.get(message) ?? 0;
+    occurrences.set(message, occurrence + 1);
+    return { key: `${message}#${occurrence}`, message };
+  });
+};
+
 export const PaperFieldErrorTemplate = ({ errors }: FieldErrorProps) => {
   const styles = useStyles();
 
@@ -11,9 +21,9 @@ export const PaperFieldErrorTemplate = ({ errors }: FieldErrorProps) => {
 
   return (
     <View style={styles.errorList}>
-      {(errors as string[]).map((msg) => (
-        <Text key={msg} variant="bodySmall" style={styles.fieldError}>
-          {msg}
+      {toKeyedMessages(errors as string[]).map(({ key, message }) => (
+        <Text key={key} variant="bodySmall" style={styles.fieldError}>
+          {message}
         </Text>
       ))}
     </View>

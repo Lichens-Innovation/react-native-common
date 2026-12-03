@@ -1,4 +1,4 @@
-import React, { PropsWithChildren, type FunctionComponent } from 'react';
+import { PropsWithChildren, type FunctionComponent } from 'react';
 import { View, ViewStyle } from 'react-native';
 
 interface FullCenteredProps extends PropsWithChildren {

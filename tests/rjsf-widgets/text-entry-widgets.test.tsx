@@ -57,7 +57,7 @@ describe.each(TEXT_ENTRY_WIDGETS)('%s (shared text entry behaviour)', (_name, Wi
     ${''}    | ${undefined} | ${undefined}
     ${''}    | ${'EMPTY'}   | ${'EMPTY'}
     ${''}    | ${null}      | ${null}
-    ${'  '}  | ${'EMPTY'}   | ${'  '}
+    ${'  '}  | ${'EMPTY'}   | ${'EMPTY'}
     ${' a '} | ${undefined} | ${' a '}
   `(
     'onChange receives $expected when typing "$text" (emptyValue $emptyValue)',

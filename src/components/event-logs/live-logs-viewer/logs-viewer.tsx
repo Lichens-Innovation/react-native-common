@@ -1,6 +1,6 @@
-import { LegendList } from '@legendapp/list';
+import { LegendList } from '@legendapp/list/react-native';
 import { observer } from 'mobx-react-lite';
-import { type ComponentProps, type FunctionComponent, useEffect } from 'react';
+import { type FunctionComponent, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LogBox, StyleSheet, View } from 'react-native';
 import { IconButton, TextInput } from 'react-native-paper';
@@ -68,8 +68,7 @@ export const LogsViewer: FunctionComponent<LogsViewerProps> = observer(
         )}
 
         <LegendList<LogEntry>
-          // LegendList v2 ref type intersects ScrollView instance, which RN 0.88 types no longer satisfy habit-hooks-disable non-essential-comment
-          ref={listRef as ComponentProps<typeof LegendList>['ref']}
+          ref={listRef}
           data={filteredLogs}
           renderItem={({ item }) => <LogEntryItem logEntry={item} />}
           estimatedItemSize={30}

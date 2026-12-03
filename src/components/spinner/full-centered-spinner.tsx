@@ -1,4 +1,4 @@
-import React, { FunctionComponent } from 'react';
+import { FunctionComponent } from 'react';
 import { FullCentered } from '../layout/full-centered';
 import { ActivityIndicator } from 'react-native-paper';
 

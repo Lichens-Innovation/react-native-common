@@ -1,5 +1,5 @@
 import { useAppTheme } from '../../theme/theme';
-import React, { FunctionComponent } from 'react';
+import { FunctionComponent } from 'react';
 import { Modal, ModalProps } from 'react-native';
 import { PaperProvider } from 'react-native-paper';
 
