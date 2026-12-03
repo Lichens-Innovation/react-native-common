@@ -14,8 +14,11 @@ const setAppStatus = async (status: AppStateStatus) => {
   });
 };
 
+const queryClients: QueryClient[] = [];
+
 const renderProvider = async () => {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  queryClients.push(queryClient);
   const invalidate = jest.spyOn(queryClient, 'invalidateQueries').mockResolvedValue(undefined);
   await render(
     <QueryClientProvider client={queryClient}>
@@ -33,6 +36,11 @@ const detailsInvalidations = (invalidate: jest.SpyInstance) =>
 describe('WifiInfosProvider', () => {
   beforeEach(async () => {
     await setAppStatus('active');
+  });
+
+  afterEach(() => {
+    // cached queries keep gcTime timers alive past the suite and stall the Jest worker habit-hooks-disable non-essential-comment
+    queryClients.splice(0).forEach((queryClient) => queryClient.clear());
   });
 
   it('does not invalidate the wifi details on mount', async () => {

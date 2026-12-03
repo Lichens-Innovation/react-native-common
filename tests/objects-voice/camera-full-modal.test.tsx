@@ -92,6 +92,9 @@ const flushSnackbar = () =>
     jest.advanceTimersByTime(5_000);
   });
 
+// waitFor/findBy* turn IS_REACT_ACT_ENVIRONMENT off while a pending press still holds its act() scope open, so React flags the handler's setState: flush its continuation without polling instead habit-hooks-disable non-essential-comment
+const settlePendingPress = () => new Promise(setImmediate);
+
 const lastAlertButtons = (): AlertButton[] => alertSpy.mock.calls.at(-1)?.[2] ?? [];
 
 describe('CameraFullModal', () => {
@@ -420,9 +423,10 @@ describe('CameraFullModal', () => {
 
       // act
       const recordPress = fireEvent.press(screen.getByLabelText('icon-video'));
+      await settlePendingPress();
 
       // assert
-      expect(await screen.findByText('Stop')).toBeOnTheScreen();
+      expect(screen.getByText('Stop')).toBeOnTheScreen();
       expect(camera.recordAsync).toHaveBeenCalledWith({ maxDuration: 180, codec: 'avc1' });
       expect(screen.getByLabelText('icon-stop')).toBeOnTheScreen();
 
@@ -499,7 +503,8 @@ describe('CameraFullModal', () => {
       camera.recordAsync.mockReturnValue(recording.promise);
       const { onClose } = await renderCamera({ mode: 'video' });
       const recordPress = fireEvent.press(screen.getByLabelText('icon-video'));
-      await screen.findByText('Stop');
+      await settlePendingPress();
+      expect(screen.getByText('Stop')).toBeOnTheScreen();
 
       // act
       await fireEvent.press(screen.getByLabelText('icon-arrow-left'));
@@ -573,9 +578,10 @@ describe('CameraFullModal', () => {
 
       // act
       lastAlertButtons()[1].onPress?.();
+      await settlePendingPress();
 
       // assert
-      expect(await screen.findByText('Stop')).toBeOnTheScreen();
+      expect(screen.getByText('Stop')).toBeOnTheScreen();
       expect(camera.recordAsync).toHaveBeenCalledTimes(1);
       expect(lastCameraProps().mute).toBe(true);
 
