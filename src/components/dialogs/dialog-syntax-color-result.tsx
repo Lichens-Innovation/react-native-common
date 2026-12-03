@@ -36,16 +36,14 @@ export const DialogSyntaxColorResult: FunctionComponent<DialogSyntaxColorResultP
       onDismiss={onClose}
       style={styles.dialog}
       {...frameProps}
-      actions={
-        <>
-          <Button mode="outlined" onPress={onCopy} icon="content-copy">
-            {t('common:copy')}
-          </Button>
-          <Button mode="contained" onPress={onClose}>
-            {t('common:close')}
-          </Button>
-        </>
-      }
+      actions={[
+        <Button key="copy" mode="outlined" onPress={onCopy} icon="content-copy">
+          {t('common:copy')}
+        </Button>,
+        <Button key="close" mode="contained" onPress={onClose}>
+          {t('common:close')}
+        </Button>,
+      ]}
     >
       <Dialog.ScrollArea>
         <ScrollView>
