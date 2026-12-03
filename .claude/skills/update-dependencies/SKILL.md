@@ -24,7 +24,7 @@ Before changing anything, scan the untouched tree:
 bun run security:check >/tmp/security-before.txt 2>&1; echo $?
 ```
 
-Advisories get published against versions already in `bun.lock`, so `main` can fail without any change (the weekly `security-scan` workflow catches most of these first). Non-zero exit → these findings are _pre-existing_: fix them with [`cve-triage.md`](cve-triage.md) in their own commit before upgrading, or stop and ask the user. Otherwise the pre-commit hook blocks the upgrade commit on findings the upgrade didn't cause, and two unrelated changes end up mixed.
+Advisories get published against versions already in `bun.lock`, so `main` can fail without any change. Non-zero exit → these findings are _pre-existing_: fix them with [`cve-triage.md`](cve-triage.md) in their own commit before upgrading, or stop and ask the user. Otherwise the pre-commit hook blocks the upgrade commit on findings the upgrade didn't cause, and two unrelated changes end up mixed.
 
 Done when: `security:check` exits 0 on the untouched tree, or the user decided how to handle the pre-existing findings.
 
@@ -116,9 +116,9 @@ If the hook fails on `security:check`, never commit with `--no-verify`: CI runs 
 
 ## Seeing every CVE (bypassing the baseline)
 
-| Command                      | Baseline | Fails on          | Use                                                    |
-| ---------------------------- | -------- | ----------------- | ------------------------------------------------------ |
-| `bun run security:check`     | applied  | new high/critical | gate (pre-commit, CI, weekly `security-scan` workflow) |
-| `bun run security:check:all` | none     | any severity      | full picture incl. accepted findings and low/moderate  |
+| Command                      | Baseline | Fails on          | Use                                                   |
+| ---------------------------- | -------- | ----------------- | ----------------------------------------------------- |
+| `bun run security:check`     | applied  | new high/critical | gate (pre-commit, CI)                                 |
+| `bun run security:check:all` | none     | any severity      | full picture incl. accepted findings and low/moderate |
 
 `security:check:all` is `bun audit`: cve-lite-cli always loads the baseline (`--all` only widens its table), so the baseline-free view comes from bun's own audit of `bun.lock` (GitHub advisory database). Its exit code is 1 while any finding remains, accepted or not. Narrow with `--audit-level=high` or `--prod`; `bun audit fix --dry-run` previews in-range fixes.

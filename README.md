@@ -243,17 +243,17 @@ Never run `expo install --fix`: besides upgrading, it downgrades packages newer 
 
 Dependencies are scanned with [cve-lite-cli](https://www.npmjs.com/package/cve-lite-cli) (OSV advisories, resolved from `bun.lock`).
 
-| Command                             | Baseline | Fails on          | When                                                                |
-| ----------------------------------- | -------- | ----------------- | ------------------------------------------------------------------- |
-| `bun run security:check`            | applied  | new high/critical | pre-commit (when `package.json`/`bun.lock` change), CI, weekly scan |
-| `bun run security:check:all`        | none     | any severity      | on demand: full picture, incl. accepted and low/moderate            |
-| `bun run security:baseline:refresh` | rewrites | never             | after an upgrade: drops fixed findings, prints removed/added        |
+| Command                             | Baseline | Fails on          | When                                                         |
+| ----------------------------------- | -------- | ----------------- | ------------------------------------------------------------ |
+| `bun run security:check`            | applied  | new high/critical | pre-commit (when `package.json`/`bun.lock` change) and CI    |
+| `bun run security:check:all`        | none     | any severity      | on demand: full picture, incl. accepted and low/moderate     |
+| `bun run security:baseline:refresh` | rewrites | never             | after an upgrade: drops fixed findings, prints removed/added |
 
 `.cve-lite/baseline.json` lists accepted findings. cve-lite-cli always loads it when present (its `--all` flag only widens the table), so the baseline-free view uses [`bun audit`](https://bun.sh/docs/pm/cli/audit) instead: GitHub advisory database, read from `bun.lock`. Extra args are forwarded, e.g. `bun run security:check:all --audit-level=high`, `--prod`, `--json`. `bun audit fix --dry-run` shows which findings are fixable within the declared ranges.
 
 `--ratchet` never prunes fixed entries: run `bun run security:baseline:refresh` after each upgrade so a fixed advisory can't come back silently. It compares per advisory and restores the old file when nothing but `createdAt` changed.
 
-New advisories are published against versions already in `bun.lock`, so the `security-scan` workflow runs `security:check` on `main` every Monday (and on demand via _Run workflow_). Fix a failure before the next dependency change: otherwise the pre-commit hook blocks that unrelated commit.
+New advisories are published against versions already in `bun.lock`, so `main` can start failing without any change. Fix such a finding in its own commit before the next dependency change: otherwise the pre-commit hook blocks that unrelated commit.
 
 Rule for accepting a finding: it does not ship in `dependencies` (dev/tooling or peer-only), and no fix exists within the parent's allowed range. Known recurring cases:
 
