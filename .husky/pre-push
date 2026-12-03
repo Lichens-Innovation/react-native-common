@@ -3,15 +3,10 @@
 # Exit immediately if any command fails
 set -e
 
-echo "Running knip to detect unused files, dependencies and exports..."
-# </dev/null so knip cannot consume the refs git feeds on stdin below
-bun run lint:unused </dev/null
-echo "  -->  ✅ Knip completed"
-
-echo "Running unit tests with coverage threshold..."
-# </dev/null so jest cannot consume the refs git feeds on stdin below
-bun run test:coverage </dev/null
-echo "  -->  ✅ Coverage threshold met"
+echo "Running verify (same checks as CI)..."
+# </dev/null so the checks cannot consume the refs git feeds on stdin below
+bun run verify </dev/null
+echo "  -->  ✅ Verify completed"
 
 # Prevent force push on protected branches
 # This is a soft protection - can be bypassed with --no-verify if needed

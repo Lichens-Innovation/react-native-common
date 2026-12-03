@@ -43,6 +43,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "security:check": "bunx cve-lite-cli@latest . --fail-on high --ratchet --verbose",
+    "verify": "bun run lint && bun run format:check && bun run lint:package && bun run lint:unused && bun run typecheck && bun run test:coverage && bun run build",
     "prepare": "husky",
     "habit:hooks": "coding-guide check --branch main",
     "habit:hooks:full": "coding-guide check",
