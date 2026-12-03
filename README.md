@@ -31,6 +31,8 @@ Table of content
     - [Installation](#installation)
     - [Scripts](#scripts)
     - [Git hooks](#git-hooks)
+    - [Dependency upgrades](#dependency-upgrades)
+    - [Security / CVE](#security--cve)
   - [Peer Dependencies](#peer-dependencies)
     - [Why Peer Dependencies?](#why-peer-dependencies)
     - [Our Implementation Strategy](#our-implementation-strategy)
@@ -230,6 +232,36 @@ All scripts are defined in [package.json](package.json). Day-to-day ones:
 ### Git hooks
 
 Husky installs the hooks in [.husky/](.husky) on `bun install` (`prepare` script). They run a fast subset of the CI checks locally: commit message format on `commit-msg`, checks on staged files on `pre-commit`, whole-project checks (including tests with the coverage threshold) on `pre-push`. Read the hook files for the exact list.
+
+### Dependency upgrades
+
+Run the `/update-dependencies` Claude Code skill ([`.claude/skills/update-dependencies/SKILL.md`](.claude/skills/update-dependencies/SKILL.md)). It scans for CVEs first, aligns Expo SDK packages with `expo install`, applies minor/patch bumps with npm-check-updates, skips majors, runs `verify` + `security:check`, then shrinks the CVE baseline.
+
+Never run `expo install --fix`: besides upgrading, it downgrades packages newer than the SDK expects and writes `~` ranges that `lint:package` rejects. Use `bun run classify:deps`, which prints the explicit `expo install <pkg>` / `ncu -u <pkg>` commands.
+
+### Security / CVE
+
+Dependencies are scanned with [cve-lite-cli](https://www.npmjs.com/package/cve-lite-cli) (OSV advisories, resolved from `bun.lock`).
+
+| Command                             | Baseline | Fails on          | When                                                                |
+| ----------------------------------- | -------- | ----------------- | ------------------------------------------------------------------- |
+| `bun run security:check`            | applied  | new high/critical | pre-commit (when `package.json`/`bun.lock` change), CI, weekly scan |
+| `bun run security:check:all`        | none     | any severity      | on demand: full picture, incl. accepted and low/moderate            |
+| `bun run security:baseline:refresh` | rewrites | never             | after an upgrade: drops fixed findings, prints removed/added        |
+
+`.cve-lite/baseline.json` lists accepted findings. cve-lite-cli always loads it when present (its `--all` flag only widens the table), so the baseline-free view uses [`bun audit`](https://bun.sh/docs/pm/cli/audit) instead: GitHub advisory database, read from `bun.lock`. Extra args are forwarded, e.g. `bun run security:check:all --audit-level=high`, `--prod`, `--json`. `bun audit fix --dry-run` shows which findings are fixable within the declared ranges.
+
+`--ratchet` never prunes fixed entries: run `bun run security:baseline:refresh` after each upgrade so a fixed advisory can't come back silently. It compares per advisory and restores the old file when nothing but `createdAt` changed.
+
+New advisories are published against versions already in `bun.lock`, so the `security-scan` workflow runs `security:check` on `main` every Monday (and on demand via _Run workflow_). Fix a failure before the next dependency change: otherwise the pre-commit hook blocks that unrelated commit.
+
+Rule for accepting a finding: it does not ship in `dependencies` (dev/tooling or peer-only), and no fix exists within the parent's allowed range. Known recurring cases:
+
+- `tar`: bundled inside `npm` (pulled by `semantic-release`), `overrides` can't replace it. Release tooling in CI only.
+- `prismjs`, `highlight.js`: via `react-native-syntax-highlighter` → `react-syntax-highlighter@6`, a peer resolved locally for tests.
+- Medium findings (e.g. `glob`, `minimatch`): below the `high` gate, so they never block; regenerating the baseline records them anyway.
+
+Fix workflow: [`.claude/skills/update-dependencies/cve-triage.md`](.claude/skills/update-dependencies/cve-triage.md).
 
 ## Peer Dependencies
 

@@ -1,0 +1,40 @@
+name: Security scan
+
+# New advisories get published against versions already in bun.lock. The pre-commit hook and CI
+# only scan when something changes, so without this schedule they surface on an unrelated
+# dependency commit, blocking it. A failed run emails whoever last edited this file's schedule.
+on:
+  schedule:
+    - cron: '0 11 * * 1' # Mondays 11:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security-scan:
+    name: Security scan
+    runs-on: ubuntu-latest
+    if: github.repository_owner == 'Lichens-Innovation'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2.2.0
+        with:
+          bun-version-file: package.json
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      # Fails on high/critical CVEs not accepted in .cve-lite/baseline.json.
+      # Fix: /update-dependencies skill, cve-triage.md
+      - name: Security check
+        run: bun run security:check

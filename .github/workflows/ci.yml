@@ -43,6 +43,10 @@ jobs:
       - name: Verify
         run: bun run verify
 
+      # Fails on high/critical CVEs not accepted in .cve-lite/baseline.json
+      - name: Security check
+        run: bun run security:check
+
       - name: Upload coverage report
         if: always()
         uses: actions/upload-artifact@v7
