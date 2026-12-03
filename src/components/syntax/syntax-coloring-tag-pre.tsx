@@ -1,4 +1,4 @@
-import React, { type FunctionComponent, type PropsWithChildren } from 'react';
+import { type FunctionComponent, type PropsWithChildren } from 'react';
 import { ScrollView, type ViewStyle } from 'react-native';
 
 interface PreTagProps extends PropsWithChildren {

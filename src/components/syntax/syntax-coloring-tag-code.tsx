@@ -1,4 +1,4 @@
-import React, { type FunctionComponent, type PropsWithChildren } from 'react';
+import { type FunctionComponent, type PropsWithChildren } from 'react';
 import { ScrollView, StyleSheet, Text, type TextStyle } from 'react-native';
 import { getMonospaceFontName } from '../../utils/device/font.utils';
 

@@ -1,4 +1,4 @@
-import React, { type FunctionComponent } from 'react';
+import { type FunctionComponent } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ActivityIndicator, ProgressBar, Text } from 'react-native-paper';
 

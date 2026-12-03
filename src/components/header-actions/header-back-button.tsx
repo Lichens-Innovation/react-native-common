@@ -1,4 +1,4 @@
-import React, { FunctionComponent } from 'react';
+import { FunctionComponent } from 'react';
 import { router } from 'expo-router';
 import { HeaderButton } from './header-button';
 

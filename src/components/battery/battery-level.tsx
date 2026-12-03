@@ -1,4 +1,4 @@
-import React, { FunctionComponent } from 'react';
+import { FunctionComponent } from 'react';
 import { StyleProp, TextStyle } from 'react-native';
 import { Icon } from 'react-native-paper';
 import { getBatteryColor, getBatteryIcon } from './battery.utils';

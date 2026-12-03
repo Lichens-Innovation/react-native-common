@@ -1,5 +1,5 @@
 import { getColorForPercentage, isNullish } from '@lichens-innovation/ts-common';
-import React, { FunctionComponent } from 'react';
+import { FunctionComponent } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ProgressBar } from 'react-native-paper';
 

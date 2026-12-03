@@ -15,6 +15,7 @@
     "@semantic-release/github",
     "@semantic-release/npm",
     "babel-plugin-module-resolver",
+    "babel-preset-expo",
     "babel-plugin-transform-import-meta",
     "concurrently",
     "patch-package",

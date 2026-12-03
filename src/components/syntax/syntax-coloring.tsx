@@ -1,5 +1,5 @@
 import { observer } from 'mobx-react-lite';
-import React, { type FunctionComponent } from 'react';
+import { type FunctionComponent } from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
 import { Text } from 'react-native-paper';
 import SyntaxHighlighter from 'react-native-syntax-highlighter';
