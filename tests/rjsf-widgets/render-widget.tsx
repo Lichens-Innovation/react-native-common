@@ -85,7 +85,7 @@ export const renderWidget = async (Widget: ComponentType<WidgetProps>, overrides
   return { ...result, props, rerenderWidget };
 };
 
-// paper icons and react-i18next (no instance) warn on every render habit-hooks-disable non-essential-comment
+// paper icons warn on every render (no icon library installed under Jest) habit-hooks-disable non-essential-comment
 beforeEach(() => {
   jest.spyOn(console, 'warn').mockImplementation(() => {});
 });

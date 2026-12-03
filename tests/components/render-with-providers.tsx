@@ -13,7 +13,7 @@ const initialMetrics = {
   insets: { top: 0, left: 0, right: 0, bottom: 0 },
 };
 
-const NOISY_WARNINGS = [/react-i18next::/, /none of the required icon libraries are installed/];
+const NOISY_WARNINGS = [/none of the required icon libraries are installed/];
 
 // React Native provides requestIdleCallback at runtime; the Jest environment does not (used by SnackbarProvider) habit-hooks-disable non-essential-comment
 if (typeof globalThis.requestIdleCallback !== 'function') {
