@@ -257,7 +257,7 @@
       "optional": true
     }
   },
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.4.5",
   "lint-staged": {
     "*.{ts,tsx,js,jsx,cjs,mjs}": [
       "prettier --write"
