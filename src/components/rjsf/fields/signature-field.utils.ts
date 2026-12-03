@@ -14,7 +14,10 @@ export type SignatureAnswer = {
   signer_user_uuid?: string;
   /** The signer's name when they signed, frozen so the displayed name never changes. */
   signer_name?: string;
-  /** `toISOString()` on the device when the signature was applied (pad Save or the remembered-signature apply), the same format as other form datetimes. */
+  /**
+   * `toISOString()` on the device when the signature was applied (pad Save or the remembered-signature
+   * apply), the same format as other form datetimes.
+   */
   signed_at?: string;
 };
 
