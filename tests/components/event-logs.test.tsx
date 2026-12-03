@@ -83,7 +83,7 @@ jest.mock('expo-file-system', () => {
 
 // LegendList needs real layout to render rows; this fake renders every row and exposes scrollToIndex habit-hooks-disable non-essential-comment
 const mockScrollToIndex = jest.fn();
-jest.mock('@legendapp/list', () => {
+jest.mock('@legendapp/list/react-native', () => {
   const React = jest.requireActual<typeof import('react')>('react');
   const { View } = jest.requireActual<typeof import('react-native')>('react-native');
   const LegendList = React.forwardRef((props: FakeLegendListProps, ref: ForwardedRef<unknown>) => {

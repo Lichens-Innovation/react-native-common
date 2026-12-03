@@ -50,7 +50,7 @@
     "habit:snoozed": "coding-guide snooze --list"
   },
   "dependencies": {
-    "@legendapp/list": "2.0.19",
+    "@legendapp/list": "3.9.2",
     "@lichens-innovation/ts-common": "1.31.1",
     "@noble/hashes": "2.4.0",
     "@uidotdev/usehooks": "2.4.1",
@@ -138,7 +138,7 @@
     "expo-video-thumbnails": "58.0.3",
     "globals": "17.15.0",
     "husky": "9.1.7",
-    "i18next": "26.7.1",
+    "i18next": "27.2.10",
     "jest": "30.5.2",
     "jest-expo": "58.0.16",
     "knip": "6.50.0",
@@ -148,7 +148,7 @@
     "prettier": "3.10.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-i18next": "17.1.11",
+    "react-i18next": "18.0.3",
     "react-native": "0.88.1",
     "react-native-element-dropdown": "2.12.4",
     "react-native-gesture-handler": "3.4.0",

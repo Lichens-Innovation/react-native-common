@@ -1,4 +1,4 @@
-import { LegendListRef } from '@legendapp/list';
+import { LegendListRef } from '@legendapp/list/react-native';
 import { useToggle } from '@uidotdev/usehooks';
 import { useRef } from 'react';
 
@@ -12,7 +12,7 @@ export const useAutoScroll = <T>(shouldAutoScroll = false) => {
     }
 
     const lastItemIndex = items.length - 1;
-    listRef.current.scrollToIndex({ index: lastItemIndex, animated: false, viewPosition: 1 });
+    void listRef.current.scrollToIndex({ index: lastItemIndex, animated: false, viewPosition: 1 });
   };
 
   return {
