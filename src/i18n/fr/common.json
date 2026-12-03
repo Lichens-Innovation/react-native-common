@@ -141,7 +141,16 @@
       "deleteBody": "Supprimer la signature de {{name}} ?",
       "delete": "Supprimer",
       "userNotSyncedTitle": "Signature indisponible",
-      "userNotSyncedBody": "Votre profil n'est pas encore synchronisé sur cet appareil. Connectez-vous au réseau une fois, puis réessayez."
+      "userNotSyncedBody": "Votre profil n'est pas encore synchronisé sur cet appareil. Connectez-vous au réseau une fois, puis réessayez.",
+      "memorizeTitle": "Mémoriser la signature",
+      "memorizeBody": "Mémoriser cette signature pour la réutiliser ?",
+      "memorize": "Mémoriser",
+      "memorizeNo": "Non merci",
+      "replaceMemorizedTitle": "Signature mémorisée",
+      "replaceMemorizedBody": "Remplacer votre signature mémorisée par celle-ci ?",
+      "replaceMemorized": "Remplacer",
+      "keepMemorized": "Garder l'ancienne",
+      "applyMemorized": "Apposer ma signature mémorisée"
     },
     "lock": "Verrouiller",
     "logout": "Déconnexion",

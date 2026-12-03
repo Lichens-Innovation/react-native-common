@@ -12,6 +12,8 @@ interface DialogOkCancelProps extends Omit<DialogProps, 'children' | 'visible'> 
   description?: ReactNode;
   /** Replaces the default "Ok" label when the action deserves to be named. */
   okLabel?: string;
+  /** Replaces the default "Cancel" label when the negative choice deserves to be named. */
+  cancelLabel?: string;
   onOk: () => void;
   onCancel: () => void;
   isVisible: boolean;
@@ -22,6 +24,7 @@ export const DialogOkCancel: FunctionComponent<DialogOkCancelProps> = ({
   title,
   description,
   okLabel,
+  cancelLabel,
   onOk,
   onCancel,
   isVisible,
@@ -55,7 +58,7 @@ export const DialogOkCancel: FunctionComponent<DialogOkCancelProps> = ({
         )}
 
         <Dialog.Actions>
-          <Button onPress={onCancel}>{t('common:cancel')}</Button>
+          <Button onPress={onCancel}>{cancelLabel ?? t('common:cancel')}</Button>
           <Button style={okLabel ? undefined : styles.button} mode="contained" onPress={onOk}>
             {okLabel ?? t('common:ok')}
           </Button>

@@ -141,7 +141,16 @@
       "deleteBody": "Delete {{name}}'s signature?",
       "delete": "Delete",
       "userNotSyncedTitle": "Signing unavailable",
-      "userNotSyncedBody": "Your profile has not synced to this device yet. Connect to the network once, then try again."
+      "userNotSyncedBody": "Your profile has not synced to this device yet. Connect to the network once, then try again.",
+      "memorizeTitle": "Remember signature",
+      "memorizeBody": "Remember this signature to reuse it?",
+      "memorize": "Remember",
+      "memorizeNo": "No thanks",
+      "replaceMemorizedTitle": "Remembered signature",
+      "replaceMemorizedBody": "Replace your remembered signature with this one?",
+      "replaceMemorized": "Replace",
+      "keepMemorized": "Keep the old one",
+      "applyMemorized": "Apply my remembered signature"
     },
     "lock": "Lock",
     "logout": "Logout",

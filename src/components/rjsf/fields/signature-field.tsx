@@ -1,7 +1,7 @@
 import { toDisplayLocale } from '@lichens-innovation/ts-common';
 import { formatDateTimeForDisplay, getRjsfDisplayLabel, getRjsfLabelColor } from '@lichens-innovation/ts-common/rjsf';
 import type { FieldProps, RJSFSchema } from '@rjsf/utils';
-import { useState, type FunctionComponent } from 'react';
+import { useState, useSyncExternalStore, type FunctionComponent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Modal, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -24,10 +24,30 @@ import {
 } from './signature-field.utils';
 
 /**
- * What the Signature field reads from rjsf's `formContext`: the logged-in user, published by the host
- * screen. Absent until the user's profile has synced, and in hosts that have no user (a builder preview).
+ * What the Signature field reads from rjsf's `formContext`, published by the host screen: the logged-in
+ * user, absent until the user's profile has synced and in hosts that have no user (a builder preview);
+ * and the store of the signature that user remembered on this device (EN-552), which the host keeps.
+ * A host that gives no store gets no prompt after Save and no apply button.
  */
-export type SignatureFormContext = { currentUser?: SignatureSigner };
+export type SignatureFormContext = {
+  currentUser?: SignatureSigner;
+  memorizedSignature?: MemorizedSignatureStore;
+};
+
+/**
+ * Where the host keeps the user's remembered signature. A store rather than the path itself: a new
+ * formContext object makes rjsf reset the form to the data it was given, so the host keeps formContext
+ * stable and the field subscribes here for the path instead (useSyncExternalStore).
+ */
+export type MemorizedSignatureStore = {
+  /** The remembered path, `undefined` when there is none. Must return the same string until it changes. */
+  getPath: () => string | undefined;
+  subscribe: (onChange: () => void) => () => void;
+  /** Remembers a path, replacing the earlier one. */
+  memorize: (path: string) => void;
+};
+
+const NO_STORE: MemorizedSignatureStore = { getPath: () => undefined, subscribe: () => () => {}, memorize: () => {} };
 
 type Confirm = 'replace' | 'delete' | null;
 
@@ -52,11 +72,15 @@ export const SignatureField: FunctionComponent<FieldProps<Record<string, unknown
   const theme = useAppTheme();
   const [padOpen, setPadOpen] = useState(false);
   const [confirm, setConfirm] = useState<Confirm>(null);
+  /** The path just saved, held while the memorize prompt is open. */
+  const [toMemorize, setToMemorize] = useState<string | null>(null);
 
   const answer = normalizeSignatureAnswer(formData);
   const signed = hasSignature(answer) ? answer : undefined;
   const { enableComment, commentLabel } = readSignatureUiOptions(uiSchema);
-  const currentUser = (registry?.formContext as SignatureFormContext | undefined)?.currentUser;
+  const { currentUser, memorizedSignature } = (registry?.formContext ?? {}) as SignatureFormContext;
+  const store = memorizedSignature ?? NO_STORE;
+  const memorizedSignaturePath = useSyncExternalStore(store.subscribe, store.getPath);
   const label = getRjsfDisplayLabel({ label: typeof schema.title === 'string' ? schema.title : '', required });
   const labelColor = getRjsfLabelColor(uiSchema?.['ui:options']);
   const locked = !!(readonly || disabled);
@@ -74,10 +98,19 @@ export const SignatureField: FunctionComponent<FieldProps<Record<string, unknown
     else setPadOpen(true);
   };
 
-  const onSave = (path: string) => {
-    setPadOpen(false);
+  const sign = (path: string) => {
     if (currentUser) emit(withSignature(answer, { path, signer: currentUser, now: new Date() }));
   };
+
+  // The signature goes in first: the prompt decides only whether it is remembered, so dismissing it keeps it.
+  const onSave = (path: string) => {
+    setPadOpen(false);
+    sign(path);
+    if (memorizedSignature) setToMemorize(path);
+  };
+
+  // Apply takes the trash can's slot, so only on an unsigned field: replacing a signature is delete, then apply.
+  const applyPath = currentUser && !signed ? memorizedSignaturePath : undefined;
 
   const signerName = signed?.signer_name ?? '';
   const signedAt = signed ? formatDateTimeForDisplay(signed.signed_at, toDisplayLocale(i18n.language)) : '';
@@ -130,6 +163,15 @@ export const SignatureField: FunctionComponent<FieldProps<Record<string, unknown
                 onPress={() => setConfirm('delete')}
               />
             ) : null}
+            {applyPath ? (
+              <IconButton
+                testID="signature-apply"
+                icon="draw-pen"
+                mode="contained-tonal"
+                accessibilityLabel={t('common:signature.applyMemorized')}
+                onPress={() => sign(applyPath)}
+              />
+            ) : null}
           </View>
         )}
       </View>
@@ -164,7 +206,51 @@ export const SignatureField: FunctionComponent<FieldProps<Record<string, unknown
           emit(withoutSignature(answer));
         }}
       />
+      <MemorizePrompt
+        path={toMemorize}
+        hasMemorized={!!memorizedSignaturePath}
+        onClose={() => setToMemorize(null)}
+        onMemorize={store.memorize}
+      />
     </View>
+  );
+};
+
+type MemorizePromptProps = {
+  path: string | null;
+  hasMemorized: boolean;
+  onClose: () => void;
+  onMemorize: (path: string) => void;
+};
+
+/**
+ * After Save (EN-552): offers to remember the signature just drawn, or to replace the one already
+ * remembered. Any way out but OK, the back button and a tap outside included, leaves the memory alone.
+ */
+const MemorizePrompt: FunctionComponent<MemorizePromptProps> = ({ path, hasMemorized, onClose, onMemorize }) => {
+  const { t } = useTranslation();
+  const wording = hasMemorized
+    ? {
+        title: 'replaceMemorizedTitle',
+        body: 'replaceMemorizedBody',
+        ok: 'replaceMemorized',
+        cancel: 'keepMemorized',
+      }
+    : { title: 'memorizeTitle', body: 'memorizeBody', ok: 'memorize', cancel: 'memorizeNo' };
+
+  return (
+    <DialogOkCancel
+      isVisible={path !== null}
+      title={t(`common:signature.${wording.title}`)}
+      description={t(`common:signature.${wording.body}`)}
+      okLabel={t(`common:signature.${wording.ok}`)}
+      cancelLabel={t(`common:signature.${wording.cancel}`)}
+      onCancel={onClose}
+      onOk={() => {
+        onClose();
+        if (path !== null) onMemorize(path);
+      }}
+    />
   );
 };
 
