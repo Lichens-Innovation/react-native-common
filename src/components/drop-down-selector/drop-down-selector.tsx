@@ -28,6 +28,8 @@ export interface DropDownSelectorProps {
   disabledTransparentBackground?: boolean;
   /** Overrides the resting label color (ignored while in error/disabled state). habit-hooks-disable non-essential-comment */
   labelColor?: string;
+  /** Max lines for the selected label, overflow is ellipsized. Unset keeps the default wrapping. habit-hooks-disable non-essential-comment */
+  selectedLabelNumberOfLines?: number;
 }
 
 export const DropDownSelector: FunctionComponent<DropDownSelectorProps> = ({
@@ -42,6 +44,7 @@ export const DropDownSelector: FunctionComponent<DropDownSelectorProps> = ({
   showDeleteButton = false,
   disabledTransparentBackground = false,
   labelColor,
+  selectedLabelNumberOfLines,
 }) => {
   const { isFocused, setIsFocused, textColor, styles, handleFocus, handleBlur } = useDropDownField({
     disabled,
@@ -70,6 +73,7 @@ export const DropDownSelector: FunctionComponent<DropDownSelectorProps> = ({
         autoScroll={false} // @see https://github.com/hoaphantn7604/react-native-element-dropdown/issues/345
         placeholderStyle={styles.placeholderStyle}
         selectedTextStyle={styles.selectedTextStyle}
+        selectedTextProps={{ numberOfLines: selectedLabelNumberOfLines, ellipsizeMode: 'tail' }}
         data={options}
         search={false}
         searchPlaceholder={searchPlaceholder}
