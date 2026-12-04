@@ -1,3 +1,10 @@
+# [4.3.0](https://github.com/Lichens-Innovation/react-native-common/compare/v4.2.8...v4.3.0) (2026-12-04)
+
+
+### Features
+
+* **drop-down-selector:** add selectedLabelNumberOfLines prop ([#78](https://github.com/Lichens-Innovation/react-native-common/issues/78)) ([3185c7f](https://github.com/Lichens-Innovation/react-native-common/commit/3185c7f2e4a5d682a9a1bfe73f941e1f63c0bb3a))
+
 ## [4.2.8](https://github.com/Lichens-Innovation/react-native-common/compare/v4.2.7...v4.2.8) (2026-12-03)
 
 
