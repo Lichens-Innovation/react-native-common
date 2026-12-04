@@ -1,7 +1,10 @@
 {
   "name": "@lichens-innovation/react-native-common",
   "description": "Lichens Innovation React Native Expo shared components, utilities, hooks and services",
-  "repository": "https://github.com/Lichens-Innovation/react-native-common",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lichens-Innovation/react-native-common.git"
+  },
   "author": "Lichens Innovation",
   "version": "4.3.0",
   "private": false,
