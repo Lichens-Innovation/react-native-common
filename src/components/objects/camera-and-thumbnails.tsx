@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState, type FunctionComponent } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { IconButton } from 'react-native-paper';
+import { FAB } from 'react-native-paper';
 import { useAppTheme } from '../../theme';
 import { CameraFullModal } from './camera-full-modal';
 import { ObjectThumbnailHorizontalList } from './object-thumbnail-hozirontal-list';
@@ -35,6 +35,8 @@ export const CameraAndThumbnails: FunctionComponent<CameraAndThumbnailsProps> = 
   getFabAction,
 }) => {
   const styles = useStyles();
+  const theme = useAppTheme();
+  const off = !!(readonly || disabled);
 
   const [cameraModal, setCameraModal] = useState<CameraModalData>({
     visible: false,
@@ -63,11 +65,29 @@ export const CameraAndThumbnails: FunctionComponent<CameraAndThumbnailsProps> = 
           getFabAction={getFabAction}
         />
       </View>
+      {/* SPOTD-1425: large rounded squares in primary, like the app's other action buttons (the FABs and
+          the Actions tab's scanner). */}
       <View style={styles.actionsRow}>
-        <IconButton mode="contained" icon="camera" onPress={onTakePhoto} disabled={readonly || disabled} />
+        <FAB
+          icon="camera"
+          customSize={56}
+          style={off ? undefined : styles.actionButton}
+          color={off ? undefined : theme.colors.onPrimary}
+          onPress={onTakePhoto}
+          disabled={readonly || disabled}
+          testID="media-take-photo"
+        />
 
         {enableVideo ? (
-          <IconButton mode="contained" icon="video" onPress={onTakeVideo} disabled={readonly || disabled} />
+          <FAB
+            icon="video"
+            customSize={56}
+            style={off ? undefined : styles.actionButton}
+            color={off ? undefined : theme.colors.onPrimary}
+            onPress={onTakeVideo}
+            disabled={readonly || disabled}
+            testID="media-take-video"
+          />
         ) : null}
       </View>
 
@@ -96,8 +116,11 @@ const useStyles = () => {
           flexDirection: 'row',
           justifyContent: 'center',
           alignItems: 'center',
-          gap: theme.spacing(1),
+          gap: theme.spacing(2),
           marginTop: theme.spacing(1),
+        },
+        actionButton: {
+          backgroundColor: theme.colors.primary,
         },
         thumbnailsContainer: {
           marginHorizontal: theme.spacing(1),
