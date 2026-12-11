@@ -50,6 +50,16 @@
     "clear": "Clear",
     "close": "Close",
     "complete": "Complete",
+    "computedField": {
+      "absent": "absent",
+      "formula": "Formula",
+      "no": "No",
+      "notANumberField": "not a number field",
+      "rule": "Rule",
+      "showDetails": "Show calculation details",
+      "variables": "Variables",
+      "yes": "Yes"
+    },
     "configure": "Configure",
     "confirm": "Confirm",
     "connect": "Connect",
