@@ -1,4 +1,4 @@
-import { toError } from '@lichens-innovation/ts-common';
+import { RestartableTimeout, toError } from '@lichens-innovation/ts-common';
 import Zeroconf from 'react-native-zeroconf';
 import { logger } from '../../logger/logger';
 import { DiscoveredDevice } from './device-finder.types';
@@ -20,7 +20,7 @@ export class DeviceFinder {
 
   private zeroConf: Zeroconf | null = null;
   public isScanning = false;
-  private timerID?: ReturnType<typeof setTimeout> = undefined;
+  private readonly scanTimeout = new RestartableTimeout();
   public discoveredDevices: DiscoveredDevice[] = [];
 
   private onErrorCallback: (error: Error) => void = () => {};
@@ -85,10 +85,10 @@ export class DeviceFinder {
       logger.info('[DeviceFinder] Starting scan for ionodes-media');
       this.zeroConf?.scan(this.type, this.protocol, this.domain);
 
-      this.timerID = setTimeout(
-        () => this.onScanFailure(new Error(`[DeviceFinder] timed out after ${timeoutMs}ms`)),
-        timeoutMs
-      );
+      this.scanTimeout.start({
+        callback: () => this.onScanFailure(new Error(`[DeviceFinder] timed out after ${timeoutMs}ms`)),
+        delayMs: timeoutMs,
+      });
     } catch (e: unknown) {
       this.onScanFailure(e);
     }
@@ -106,7 +106,7 @@ export class DeviceFinder {
 
   private reset() {
     this.resetZeroConf();
-    this.resetTimer();
+    this.scanTimeout.clear();
     this.resetState();
   }
 
@@ -118,11 +118,6 @@ export class DeviceFinder {
     } finally {
       this.zeroConf = null;
     }
-  }
-
-  private resetTimer() {
-    clearTimeout(this.timerID);
-    this.timerID = undefined;
   }
 
   private resetState() {

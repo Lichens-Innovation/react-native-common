@@ -1,3 +1,4 @@
+import { pollUntil } from '@lichens-innovation/ts-common';
 import { ExpoSpeechRecognitionModule } from 'expo-speech-recognition';
 
 interface Owner {
@@ -38,13 +39,13 @@ export const getDictationOwnerId = (): string | null => currentOwner?.id ?? null
 const POLL_INTERVAL_MS = 50;
 const POLL_MAX_ATTEMPTS = 20;
 
-const waitForInactive = async (): Promise<void> => {
-  for (let i = 0; i < POLL_MAX_ATTEMPTS; i++) {
-    const state = await ExpoSpeechRecognitionModule.getStateAsync();
-    if (state === 'inactive') return;
-    await new Promise((r) => setTimeout(r, POLL_INTERVAL_MS));
-  }
-};
+const waitForInactive = () =>
+  pollUntil({
+    fetchValue: () => ExpoSpeechRecognitionModule.getStateAsync(),
+    predicate: (state) => state === 'inactive',
+    maxAttempts: POLL_MAX_ATTEMPTS,
+    intervalMs: POLL_INTERVAL_MS,
+  });
 
 const abortExpo = () => {
   ExpoSpeechRecognitionModule.abort();

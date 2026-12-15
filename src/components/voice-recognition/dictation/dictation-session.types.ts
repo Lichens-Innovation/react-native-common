@@ -1,3 +1,4 @@
+import type { RestartableTimeout } from '@lichens-innovation/ts-common';
 import type { Dispatch, RefObject, SetStateAction } from 'react';
 
 export interface RecordingTextInputArgs {
@@ -30,7 +31,7 @@ export interface DictationRefs {
   preempt: RefObject<() => void>;
   isOnDevice: RefObject<boolean>;
   pendingAudioUri: RefObject<string | null>;
-  timeout: RefObject<ReturnType<typeof setTimeout> | null>;
+  timeout: RestartableTimeout;
   /** Mirrors `phase` for the callbacks the coordinator and the unmount cleanup invoke, which run habit-hooks-disable non-essential-comment
    * outside render and would otherwise read a stale value.
    */

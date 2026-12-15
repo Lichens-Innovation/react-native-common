@@ -1,3 +1,4 @@
+import { isNullish } from '@lichens-innovation/ts-common';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { act, fireEvent, renderHook, screen } from '@testing-library/react-native';
 import { format } from 'date-fns';
@@ -13,7 +14,8 @@ import {
   useLogsActions,
   type LogEntry,
 } from '@lib';
-import { renderWithProviders, TestProviders } from './render-with-providers';
+import { renderWithProviders } from './render-with-providers';
+import { TestProviders } from './test-providers';
 
 interface MockLogFileEntry {
   name: string;
@@ -412,7 +414,7 @@ describe('EventLogsScreen', () => {
     const titles = screen.getAllByText(new RegExp(`^${LOG_PREFIX}`)).map((node) => node.props.children);
     expect(titles).toEqual([`${LOG_PREFIX}-new.txt`, `${LOG_PREFIX}-old.txt`]);
     expect(screen.queryByText('not-a-log.txt')).toBeNull();
-    expect(screen.getByText(`${format(MODIFIED_AT, 'yyyy-MM-dd HH:mm:ss')} [ 2.05 kB ]`)).toBeOnTheScreen();
+    expect(screen.getByText(`${format(MODIFIED_AT, 'yyyy-MM-dd HH:mm:ss')} [ 2 KB ]`)).toBeOnTheScreen();
     expect(screen.getByText(`${format(MODIFIED_AT - 1000, 'yyyy-MM-dd HH:mm:ss')} [ 10 B ]`)).toBeOnTheScreen();
   });
 
@@ -457,7 +459,7 @@ describe('EventLogsScreen', () => {
 
     // act
     await fireEvent.press(screen.getByText('common:delete'));
-    const isDialogShown = screen.queryByText('common:deleteAllLogsFilesConfirmation') !== null;
+    const isDialogShown = !isNullish(screen.queryByText('common:deleteAllLogsFilesConfirmation'));
     await fireEvent.press(screen.getByText('common:ok'));
     await flushPromises();
 

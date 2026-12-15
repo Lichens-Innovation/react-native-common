@@ -1,3 +1,4 @@
+import { isNullish } from '@lichens-innovation/ts-common';
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import { Keyboard } from 'react-native';
 import { logger, setOnDeviceSpeechEngine, VoiceRecognitionTextInput } from '@lib';
@@ -175,7 +176,7 @@ describe('VoiceRecognitionTextInput', () => {
         await renderInput({ showPlayback, recordingUri });
 
         // assert
-        expect(screen.queryByRole('button', { name: 'replayRecording' }) !== null).toBe(hasReplay);
+        expect(!isNullish(screen.queryByRole('button', { name: 'replayRecording' }))).toBe(hasReplay);
       }
     );
 

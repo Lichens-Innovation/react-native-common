@@ -138,14 +138,15 @@ describe('misc utils', () => {
 
   describe('isValidIpAddressV4', () => {
     it.each`
-      ip               | expected
-      ${undefined}     | ${false}
-      ${null}          | ${false}
-      ${''}            | ${false}
-      ${'  '}          | ${false}
-      ${'192.168.1.1'} | ${true}
-      ${'256.1.1.1'}   | ${false}
-      ${'1.2.3'}       | ${false}
+      ip                | expected
+      ${undefined}      | ${false}
+      ${null}           | ${false}
+      ${''}             | ${false}
+      ${'  '}           | ${false}
+      ${'192.168.1.1'}  | ${true}
+      ${'256.1.1.1'}    | ${false}
+      ${'1.2.3'}        | ${false}
+      ${'192.168.01.1'} | ${false}
     `('returns $expected for "$ip"', ({ ip, expected }) => {
       expect(isValidIpAddressV4(ip)).toBe(expected);
     });

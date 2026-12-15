@@ -11,7 +11,8 @@ import {
   type ResizableOverlayViewProps,
   type VerticalResizableSplitViewProps,
 } from '@lib';
-import { renderWithProviders, TEST_THEME } from './render-with-providers';
+import { renderWithProviders } from './render-with-providers';
+import { TEST_THEME } from './test-providers';
 
 interface ReanimatedMock {
   useSharedValue: (init: unknown) => unknown;

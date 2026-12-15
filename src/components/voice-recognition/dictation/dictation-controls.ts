@@ -115,6 +115,6 @@ export const releaseDictationOnUnmount = (refs: DictationRefs, ownerId: string):
     else stopSystemRecognizer('Speech recognition stop() during unmount failed:');
   }
   refs.sessionToken.current += 1;
-  if (refs.timeout.current) clearTimeout(refs.timeout.current);
+  refs.timeout.clear();
   clearOwner(ownerId);
 };

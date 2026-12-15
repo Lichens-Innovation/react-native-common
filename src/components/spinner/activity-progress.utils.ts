@@ -1,5 +1,4 @@
-import { toFixed } from '@lichens-innovation/ts-common';
-import prettyBytes from 'pretty-bytes';
+import { formatBytes, toFixed } from '@lichens-innovation/ts-common';
 
 export interface ActivityProgress {
   loaded: number;
@@ -17,8 +16,8 @@ export const computeActivityProgress = (progress?: ActivityProgress) => {
   const hasTotal = !!total;
 
   if (isBytes) {
-    const loadedLabel = prettyBytes(loaded);
-    const totalLabel = hasTotal ? prettyBytes(total) : '';
+    const loadedLabel = formatBytes(loaded);
+    const totalLabel = hasTotal ? formatBytes(total) : '';
     const stats = `${loadedLabel} / ${totalLabel}`;
     const percentage = hasTotal ? toFixed((loaded / total) * 100, decimals) : 0;
     return { percentage, stats };

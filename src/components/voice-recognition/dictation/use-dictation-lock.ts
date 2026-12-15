@@ -1,3 +1,4 @@
+import { isNullish } from '@lichens-innovation/ts-common';
 import { useSyncExternalStore } from 'react';
 import { getDictationOwnerId, subscribeToDictationOwner } from '../voice-recognition-coordinator';
 
@@ -10,5 +11,5 @@ import { getDictationOwnerId, subscribeToDictationOwner } from '../voice-recogni
  */
 export const useDictationLock = (ownerId: string): boolean => {
   const dictationOwnerId = useSyncExternalStore(subscribeToDictationOwner, getDictationOwnerId, getDictationOwnerId);
-  return dictationOwnerId !== null && dictationOwnerId !== ownerId;
+  return !isNullish(dictationOwnerId) && dictationOwnerId !== ownerId;
 };

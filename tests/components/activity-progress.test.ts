@@ -20,9 +20,9 @@ describe('computeActivityProgress', () => {
 
   it.each`
     bytes        | label
-    ${1000}      | ${'1 kB'}
-    ${1500}      | ${'1.5 kB'}
-    ${2_456_789} | ${'2.46 MB'}
+    ${1000}      | ${'1000 B'}
+    ${1500}      | ${'1.46 KB'}
+    ${2_456_789} | ${'2.34 MB'}
   `('shows $bytes bytes as $label', ({ bytes, label }) => {
     expect(computeActivityProgress({ loaded: bytes, total: bytes }).stats).toBe(`${label} / ${label}`);
   });

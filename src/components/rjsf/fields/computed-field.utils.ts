@@ -1,4 +1,4 @@
-import { isBlank, isNotBlank } from '@lichens-innovation/ts-common';
+import { isBlank, isNotBlank, isNullish } from '@lichens-innovation/ts-common';
 import { DEFAULT_ID_PREFIX, DEFAULT_ID_SEPARATOR, type Registry, type RJSFSchema, type UiSchema } from '@rjsf/utils';
 import Mexp from 'math-expression-evaluator';
 import type { LiveEntry } from '../root-form-data-context';
@@ -103,7 +103,7 @@ const readSourceValue = (slug: string, { rootData, live, idPrefix, idSeparator }
 const isNumericSource = (propType: RJSFSchema['type'], rawValue: unknown): boolean => {
   if (NUMERIC_SCHEMA_TYPES.includes(propType)) return true;
 
-  return propType === 'object' && (isFetchedAnswer(rawValue) || rawValue === undefined || rawValue === null);
+  return propType === 'object' && (isFetchedAnswer(rawValue) || isNullish(rawValue));
 };
 
 const resolveVariable = (slug: string, sources: FormulaSources): UsedVar => {
@@ -149,7 +149,7 @@ export const computeFormula = ({ formula, precision, ...sources }: ComputeFormul
   const allResolved = usedVars.every((usedVar) => usedVar.status === 'ok');
   const computed = allResolved ? evaluateExpression(expression, precision) : null;
 
-  return { computed, displayText: computed === null ? EMPTY_DISPLAY_TEXT : String(computed), usedVars };
+  return { computed, displayText: isNullish(computed) ? EMPTY_DISPLAY_TEXT : String(computed), usedVars };
 };
 
 export const formatUsedVarName = ({ name, title }: UsedVar): string => (isNotBlank(title) ? `${name}: ${title}` : name);
@@ -157,5 +157,5 @@ export const formatUsedVarName = ({ name, title }: UsedVar): string => (isNotBla
 export const formatUsedVarValue = ({ status, value }: UsedVar): string => {
   if (status === 'rejected') return 'not a number field';
 
-  return value === null ? 'null' : String(value);
+  return isNullish(value) ? 'null' : String(value);
 };

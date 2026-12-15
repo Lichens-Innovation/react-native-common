@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { isBlank } from '@lichens-innovation/ts-common';
+import { isBlank, isNullish } from '@lichens-innovation/ts-common';
 import * as Sentry from '@sentry/react-native';
 import { LogBox } from 'react-native';
 import {
@@ -272,7 +272,7 @@ export const deleteAllLogFiles = async (): Promise<void> => {
     const items = directory.list();
     const logFiles: File[] = items.filter(isLogFileItem);
 
-    const errors = logFiles.map(tryDeleteFile).filter((error): error is Error => error !== null);
+    const errors = logFiles.map(tryDeleteFile).filter((error): error is Error => !isNullish(error));
 
     if (errors.length > 0) {
       throw new Error(`Failed to delete ${errors.length} log file(s): ${errors.map((e) => e.message).join('; ')}`);

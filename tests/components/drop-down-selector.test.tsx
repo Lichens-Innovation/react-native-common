@@ -2,7 +2,8 @@ import { fireEvent, screen, within } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 import { StyleSheet, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { DropDownMultiSelector, DropDownSelector, type MultiSelectOption, type SelectOption } from '@lib';
-import { ICON_GLYPH, renderWithProviders, TEST_THEME } from './render-with-providers';
+import { ICON_GLYPH, renderWithProviders } from './render-with-providers';
+import { TEST_THEME } from './test-providers';
 
 interface FakeDropdownItem {
   value: string;

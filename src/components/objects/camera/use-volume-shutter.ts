@@ -1,3 +1,4 @@
+import { clampToRange } from '@lichens-innovation/ts-common';
 import { useEffect, useEffectEvent, useRef } from 'react';
 import { VolumeManager } from 'react-native-volume-manager';
 import { logger } from '../../../logger/logger';
@@ -9,7 +10,7 @@ const TRIGGER_THROTTLE_MS = 2000;
 const clampInitialVolume = async (): Promise<void> => {
   try {
     const { volume } = await VolumeManager.getVolume();
-    const clampedVolume = Math.min(Math.max(volume, MIN_VOLUME), MAX_VOLUME);
+    const clampedVolume = clampToRange({ value: volume, min: MIN_VOLUME, max: MAX_VOLUME });
     if (clampedVolume !== volume) {
       await VolumeManager.setVolume(clampedVolume, { showUI: false });
     }

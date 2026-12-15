@@ -1,10 +1,10 @@
+import { isNullish } from '@lichens-innovation/ts-common';
 import { useAppTheme } from '../../theme/theme';
 import { type FunctionComponent, useMemo, useState } from 'react';
 import { FlatList, StyleSheet } from 'react-native';
 import ViewerModal, { type ViewerFabAction } from './media-viewer-modal';
+import { keyExtractor } from './object-thumbnail-hozirontal-list.utils';
 import { ObjectThumbnailListItem } from './object-thumbnail-list-item';
-
-const keyExtractor = (uri: string, index: number) => `${uri}-${index}`;
 
 interface ObjectThumbnailHorizontalListProps {
   onRemovePress: (uuid: string) => void;
@@ -30,7 +30,7 @@ export const ObjectThumbnailHorizontalList: FunctionComponent<ObjectThumbnailHor
    * whole uri string. Holding the uri would leave the viewer pointed at a path that no longer exists.
    */
   const [viewerIndex, setViewerIndex] = useState<number | null>(null);
-  const viewerUri = viewerIndex === null ? null : (uris[viewerIndex] ?? null);
+  const viewerUri = isNullish(viewerIndex) ? null : (uris[viewerIndex] ?? null);
 
   if (uris.length === 0) return null;
 
@@ -57,7 +57,7 @@ export const ObjectThumbnailHorizontalList: FunctionComponent<ObjectThumbnailHor
         maxToRenderPerBatch={4}
       />
       <ViewerModal
-        visible={viewerUri !== null}
+        visible={!isNullish(viewerUri)}
         uri={viewerUri}
         fabAction={viewerUri ? (getFabAction?.(viewerUri) ?? null) : null}
         onClose={() => setViewerIndex(null)}

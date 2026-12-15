@@ -1,5 +1,6 @@
 import { JSX, PropsWithChildren, createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { Snackbar } from 'react-native-paper';
+import { registerGlobalSnackbar } from './snackbar-provider.utils';
 import { SnackbarDurationsMs } from './snackbar.constants';
 
 const DEFAULT_DURATION = SnackbarDurationsMs.SHORT;
@@ -9,21 +10,6 @@ export const SnackbarContext = createContext({
 });
 
 export const useSnackbar = () => useContext(SnackbarContext);
-
-/* habit-hooks-disable non-essential-comment
- * Module-scoped handle so non-React callers can show a snackbar without holding a hook reference.
- * The SnackbarProvider registers itself on mount; calls before mount are dropped (and warned about).
- */
-let globalShowSnackbar: ((msg: string, duration?: number) => void) | null = null;
-
-export const showSnackbarGlobal = (msg: string, duration: number = DEFAULT_DURATION): void => {
-  if (!globalShowSnackbar) {
-    // eslint-disable-next-line no-console
-    console.warn('[Snackbar] showSnackbarGlobal called before SnackbarProvider mounted; dropping:', msg);
-    return;
-  }
-  globalShowSnackbar(msg, duration);
-};
 
 export const SnackbarProvider = ({ children }: PropsWithChildren): JSX.Element => {
   const [message, setMessage] = useState('');
@@ -43,12 +29,7 @@ export const SnackbarProvider = ({ children }: PropsWithChildren): JSX.Element =
     [setVisibility]
   );
 
-  useEffect(() => {
-    globalShowSnackbar = showSnackbarMessage;
-    return () => {
-      if (globalShowSnackbar === showSnackbarMessage) globalShowSnackbar = null;
-    };
-  }, [showSnackbarMessage]);
+  useEffect(() => registerGlobalSnackbar(showSnackbarMessage), [showSnackbarMessage]);
 
   useEffect(() => {
     if (!isVisible) return;

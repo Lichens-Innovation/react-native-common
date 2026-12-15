@@ -1,10 +1,9 @@
-import { isNotBlank } from '@lichens-innovation/ts-common';
+import { getMediaTypeFromUri, isNotBlank } from '@lichens-innovation/ts-common';
 import { Image } from 'expo-image';
 import { VideoView } from 'expo-video';
 import React from 'react';
 import { Dimensions, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Icon } from 'react-native-paper';
-import { getMediaTypeFromUri } from '../../utils/object.utils';
 import { AppModal } from '../modal/app-modal';
 import { MediaViewerAudioControls } from './media-viewer/media-viewer-audio-controls';
 import { MediaViewerFab } from './media-viewer/media-viewer-fab';

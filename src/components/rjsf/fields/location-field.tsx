@@ -9,17 +9,14 @@ import { useTranslation } from 'react-i18next';
 import { useAppTheme } from '../../../theme/theme.index';
 import { logger } from '../../../logger/logger.index';
 import { useSnackbar } from '../../snack-bar/snackbar-provider';
-import { LocationPickerModal, type GeoJsonPoint } from '../../map/location-picker-modal';
+import { LocationPickerModal } from '../../map/location-picker-modal';
+import type { GeoJsonPoint } from '../../map/location-picker-modal.utils';
 import { CoordinatePreview } from './coordinate-preview';
+import { createGeoJsonPoint } from './location-field.utils';
 
 interface LocationFieldValue {
   coordinates?: GeoJsonPoint | null;
 }
-
-const createGeoJsonPoint = (lat: number, lng: number): GeoJsonPoint => ({
-  type: 'Point',
-  coordinates: [lng, lat],
-});
 
 export const LocationField: FunctionComponent<FieldProps<Record<string, unknown>, RJSFSchema>> = ({
   formData,

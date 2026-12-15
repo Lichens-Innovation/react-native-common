@@ -1,3 +1,4 @@
+import { isNullish } from '@lichens-innovation/ts-common';
 import { useQueryClient } from '@tanstack/react-query';
 import { observer } from 'mobx-react-lite';
 import { createContext, PropsWithChildren, useContext, useEffect, useRef } from 'react';
@@ -38,7 +39,7 @@ export const WifiInfosProvider = observer(({ children }: PropsWithChildren) => {
 export const useWifiInfosContext = (): WifiInfosContextType => {
   const context = useContext(WifiInfosContext);
 
-  if (context === undefined) {
+  if (isNullish(context)) {
     throw new Error('useWifiInfosContext must be used within a WifiInfosProvider');
   }
 
