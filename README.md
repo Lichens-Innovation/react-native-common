@@ -261,6 +261,10 @@ Rule for accepting a finding: it does not ship in `dependencies` (dev/tooling or
 - `prismjs`, `highlight.js`: via `react-native-syntax-highlighter` → `react-syntax-highlighter@6`, a peer resolved locally for tests.
 - Medium findings (e.g. `glob`, `minimatch`): below the `high` gate, so they never block; regenerating the baseline records them anyway.
 
+`overrides` in `package.json`:
+
+- `css-what`: `react-native-svg` → `css-select@5` only allows the vulnerable major. Remove the override once `react-native-svg` moves to a `css-select` that allows a fixed `css-what`. Overrides only apply to this repo: consuming apps need their own.
+
 Fix workflow: [`.claude/skills/update-dependencies/cve-triage.md`](.claude/skills/update-dependencies/cve-triage.md).
 
 ## Peer Dependencies

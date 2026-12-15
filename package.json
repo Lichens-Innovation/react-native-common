@@ -57,7 +57,7 @@
   },
   "dependencies": {
     "@legendapp/list": "3.9.2",
-    "@lichens-innovation/ts-common": "1.31.1",
+    "@lichens-innovation/ts-common": "1.32.0",
     "@noble/hashes": "2.4.0",
     "@uidotdev/usehooks": "2.4.1",
     "buffer": "6.0.3",
@@ -82,7 +82,7 @@
     "@commitlint/config-conventional": "21.3.0",
     "@eslint/js": "10.0.1",
     "@gorhom/bottom-sheet": "5.2.14",
-    "@lichens-innovation/eslint-plugin-coding-guide": "2.4.2",
+    "@lichens-innovation/eslint-plugin-coding-guide": "2.8.0",
     "@react-native-clipboard/clipboard": "1.17.2",
     "@react-native-community/datetimepicker": "9.2.1",
     "@react-native-community/netinfo": "12.0.1",
@@ -102,7 +102,6 @@
     "@types/react": "19.3.3",
     "ajv-i18n": "4.2.0",
     "axios": "1.22.0",
-    "babel-plugin-module-resolver": "5.0.3",
     "babel-plugin-transform-import-meta": "3.1.0",
     "commitlint": "21.3.0",
     "concurrently": "10.1.0",
@@ -149,7 +148,7 @@
     "jest-expo": "58.0.16",
     "knip": "6.50.0",
     "lint-staged": "17.6.3",
-    "npm-package-json-lint": "11.4.0",
+    "npm-package-json-lint": "11.6.0",
     "patch-package": "8.0.1",
     "prettier": "3.10.2",
     "react": "19.3.1",
@@ -262,6 +261,9 @@
     "ajv-i18n": {
       "optional": true
     }
+  },
+  "overrides": {
+    "css-what": "8.1.0"
   },
   "packageManager": "bun@1.4.5",
   "lint-staged": {
