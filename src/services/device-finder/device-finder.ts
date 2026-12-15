@@ -59,11 +59,6 @@ export class DeviceFinder {
     this.stop();
 
     logger.info('[DeviceFinder] Resolved bonjour device:', JSON.stringify(bonjourDevice, null, 2));
-    if (this.discoveredDevices.some(({ name }) => name === bonjourDevice.name)) {
-      logger.debug('[DeviceFinder] Resolved bonjour device already in list, skipping');
-      return;
-    }
-
     this.discoveredDevices.push(bonjourDevice);
 
     this.onSuccessCallback();
