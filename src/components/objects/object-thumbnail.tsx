@@ -3,9 +3,9 @@ import React, { useCallback, useEffect, useMemo } from 'react';
 import { View, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 import { Image } from 'expo-image';
 import { Icon } from 'react-native-paper';
-import { isBlank } from '@lichens-innovation/ts-common';
+import { getMediaTypeFromUri, isBlank, type MediaType } from '@lichens-innovation/ts-common';
 import { logger } from '../../logger/logger';
-import { getMediaTypeFromUri, getThumbnailUri, type MediaType } from '../../utils/object.utils';
+import { getThumbnailUri } from '../../utils/object.utils';
 
 const PLAYABLE_MEDIA_TYPES: ReadonlyArray<MediaType | undefined> = ['video', 'audio'];
 

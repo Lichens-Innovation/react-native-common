@@ -1,3 +1,4 @@
+import { getFilenameOnly } from '@lichens-innovation/ts-common';
 import { FunctionComponent } from 'react';
 import { Icon, IconButton, List } from 'react-native-paper';
 import { FileInfo } from '../../services/files/native-file-system.types';
@@ -14,7 +15,7 @@ export const LogFileListItem: FunctionComponent<LogFileListItemProps> = ({ file 
 
   return (
     <List.Item
-      title={file.uri.split('/').pop()}
+      title={getFilenameOnly(file.uri)}
       description={describeLogFile(file)}
       left={(props) => <List.Icon {...props} icon={(props) => <Icon source="file-document" {...props} />} />}
       right={() => (

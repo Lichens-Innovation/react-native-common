@@ -1,4 +1,4 @@
-import { isNotBlank } from '@lichens-innovation/ts-common';
+import { isNotBlank, RestartableTimeout } from '@lichens-innovation/ts-common';
 import { Keyboard } from 'react-native';
 import { getOnDeviceSpeechEngine } from '../on-device-speech';
 import { clearOwner } from '../voice-recognition-coordinator';
@@ -11,7 +11,7 @@ export const createDictationRefs = (): DictationRefs => ({
   preempt: { current: () => {} },
   isOnDevice: { current: false },
   pendingAudioUri: { current: null },
-  timeout: { current: null },
+  timeout: new RestartableTimeout(),
   phase: { current: 'idle' },
   sessionToken: { current: 0 },
 });
@@ -21,16 +21,8 @@ export const goToPhase = ({ refs, setPhase }: DictationSessionContext, next: Dic
   setPhase(next);
 };
 
-const clearSessionTimer = ({ timeout }: DictationRefs): void => {
-  if (timeout.current) {
-    clearTimeout(timeout.current);
-    timeout.current = null;
-  }
-};
-
 export const armSessionTimeout = (refs: DictationRefs, timeoutMs: number, onTimeout: () => void): void => {
-  clearSessionTimer(refs);
-  refs.timeout.current = setTimeout(onTimeout, timeoutMs);
+  refs.timeout.start({ callback: onTimeout, delayMs: timeoutMs });
 };
 
 export const enterRecordingPhase = (ctx: DictationSessionContext, isOnDevice: boolean): void => {
@@ -44,7 +36,7 @@ export const enterRecordingPhase = (ctx: DictationSessionContext, isOnDevice: bo
 
 export const endSession = (ctx: DictationSessionContext): void => {
   const { refs } = ctx;
-  clearSessionTimer(refs);
+  refs.timeout.clear();
   refs.sessionToken.current += 1;
   refs.wantsAudioEnd.current = false;
   refs.isOnDevice.current = false;

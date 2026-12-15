@@ -1,4 +1,4 @@
-import { isBlank } from '@lichens-innovation/ts-common';
+import * as tsCommon from '@lichens-innovation/ts-common';
 import { format } from 'date-fns';
 import { formatInTimeZone } from 'date-fns-tz';
 import Handlebars from 'handlebars';
@@ -8,40 +8,25 @@ export const hasFileSeparator = (fileUri = ''): boolean => {
   return fileUri?.includes('/') ?? false;
 };
 
-export const getFilenameOnly = (fileUri = '/') => {
-  if (hasFileSeparator(fileUri)) {
-    return fileUri.split('/').pop() ?? '';
-  } else {
-    return fileUri;
-  }
-};
+/** habit-hooks-disable non-essential-comment
+ * @deprecated Import `getFilenameOnly` from `@lichens-innovation/ts-common` instead.
+ */
+export const getFilenameOnly = (fileUri = '/'): string => tsCommon.getFilenameOnly(fileUri);
 
-export const hasExtension = (fileUri = '/'): boolean => {
-  const filename = getFilenameOnly(fileUri);
-  return filename.includes('.');
-};
+export const hasExtension = (fileUri = '/'): boolean => tsCommon.getFilenameOnly(fileUri).includes('.');
 
-export const getFilenameWithoutExtension = (fileUri = '/') => {
-  const filename = getFilenameOnly(fileUri);
+/** habit-hooks-disable non-essential-comment
+ * @deprecated Import `getFilenameWithoutExtension` from `@lichens-innovation/ts-common` instead.
+ */
+export const getFilenameWithoutExtension = (fileUri = '/'): string => tsCommon.getFilenameWithoutExtension(fileUri);
 
-  if (hasExtension(fileUri)) {
-    return filename.split('.').slice(0, -1).join('.');
-  } else {
-    return filename;
-  }
-};
+export const getFileExtensionOnly = (fileUri = '/'): string =>
+  tsCommon.getFileExtension(tsCommon.getFilenameOnly(fileUri));
 
-export const getFileExtensionOnly = (fileUri = '/') => {
-  const filename = getFilenameOnly(fileUri);
-  if (hasExtension(fileUri)) {
-    return filename.split('.').pop()?.toLowerCase() ?? '';
-  } else {
-    return '';
-  }
-};
-
-/** Returns e.g. '/path/to' for '/path/to/file.txt', or an empty string when there is no directory. habit-hooks-disable non-essential-comment */
-export const getDirectoryOnly = (fileUri = '/') => fileUri.substring(0, fileUri.lastIndexOf('/'));
+/** habit-hooks-disable non-essential-comment
+ * @deprecated Import `getDirectoryOnly` from `@lichens-innovation/ts-common` instead.
+ */
+export const getDirectoryOnly = (fileUri = '/'): string => tsCommon.getDirectoryOnly(fileUri);
 
 Handlebars.registerHelper('timestampFormat', (timestamp: Date, dateTimeFormatInput: string) => {
   const dateTimeFormat = Handlebars.escapeExpression(dateTimeFormatInput);
@@ -100,7 +85,7 @@ interface ApplyFilenameTemplateArgs {
 }
 
 export const applyFilenameTemplate = ({ filename, pattern, timestamp = new Date() }: ApplyFilenameTemplateArgs) => {
-  if (isBlank(pattern)) {
+  if (tsCommon.isBlank(pattern)) {
     return filename;
   }
 

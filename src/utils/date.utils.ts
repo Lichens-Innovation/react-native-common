@@ -1,14 +1,11 @@
-export const dateToISOLikeButLocal = (date: Date): string => {
-  const offsetMs = date.getTimezoneOffset() * 60 * 1000;
-  const msLocal = date.getTime() - offsetMs;
-  const dateLocal = new Date(msLocal);
-  const iso = dateLocal.toISOString();
-  const isoLocal = iso.slice(0, 19);
+import * as tsCommon from '@lichens-innovation/ts-common';
 
-  return isoLocal;
-};
+/** habit-hooks-disable non-essential-comment
+ * @deprecated Import `dateToISOLikeButLocal` from `@lichens-innovation/ts-common` instead.
+ */
+export const dateToISOLikeButLocal = tsCommon.dateToISOLikeButLocal;
 
-export const nowToISOLikeButLocal = (): string => dateToISOLikeButLocal(new Date());
+export const nowToISOLikeButLocal = (): string => tsCommon.dateToISOLikeButLocal(new Date());
 
 export const nowToISOLikeButLocalForFilename = (): string => {
   const isoLocal = nowToISOLikeButLocal();

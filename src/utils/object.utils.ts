@@ -1,55 +1,31 @@
-import { isBlank } from '@lichens-innovation/ts-common';
+import * as tsCommon from '@lichens-innovation/ts-common';
 import * as VideoThumbnails from 'expo-video-thumbnails';
 import { logger } from '../logger/logger';
 
-export type MediaType = 'image' | 'video' | 'audio';
+/** habit-hooks-disable non-essential-comment
+ * @deprecated Import `MediaType` from `@lichens-innovation/ts-common` instead.
+ */
+export type MediaType = tsCommon.MediaType;
 
-export const IMAGE_EXTENSIONS = new Set([
-  'jpg',
-  'jpeg',
-  'png',
-  'gif',
-  'bmp',
-  'webp',
-  'svg',
-  'tiff',
-  'tif',
-  'heic',
-  'heif',
-  'avif',
-]);
+/** habit-hooks-disable non-essential-comment
+ * @deprecated Import `IMAGE_EXTENSIONS` from `@lichens-innovation/ts-common` instead.
+ */
+export const IMAGE_EXTENSIONS = tsCommon.IMAGE_EXTENSIONS;
 
-export const VIDEO_EXTENSIONS = new Set([
-  'mp4',
-  'mov',
-  'avi',
-  'mkv',
-  'webm',
-  'flv',
-  'wmv',
-  'm4v',
-  '3gp',
-  'mpeg',
-  'mpg',
-]);
+/** habit-hooks-disable non-essential-comment
+ * @deprecated Import `VIDEO_EXTENSIONS` from `@lichens-innovation/ts-common` instead.
+ */
+export const VIDEO_EXTENSIONS = tsCommon.VIDEO_EXTENSIONS;
 
-export const AUDIO_EXTENSIONS = new Set(['mp3', 'wav', 'ogg', 'flac', 'aac', 'm4a', 'opus']);
+/** habit-hooks-disable non-essential-comment
+ * @deprecated Import `AUDIO_EXTENSIONS` from `@lichens-innovation/ts-common` instead.
+ */
+export const AUDIO_EXTENSIONS = tsCommon.AUDIO_EXTENSIONS;
 
-export const getMediaTypeFromUri = (uri?: string | null): MediaType | undefined => {
-  if (isBlank(uri)) return undefined;
-
-  const uriWithoutQueryAndHash = uri.split('?')[0].split('#')[0];
-  const extensionMatch = uriWithoutQueryAndHash.match(/\.([a-zA-Z0-9]+)$/);
-  if (!extensionMatch) return undefined;
-
-  const extension = extensionMatch[1].toLowerCase();
-
-  if (IMAGE_EXTENSIONS.has(extension)) return 'image';
-  if (VIDEO_EXTENSIONS.has(extension)) return 'video';
-  if (AUDIO_EXTENSIONS.has(extension)) return 'audio';
-
-  return undefined;
-};
+/** habit-hooks-disable non-essential-comment
+ * @deprecated Import `getMediaTypeFromUri` from `@lichens-innovation/ts-common` instead.
+ */
+export const getMediaTypeFromUri = tsCommon.getMediaTypeFromUri;
 
 // Generating a thumbnail at 0ms sometimes fails, so 0.5s and 1s are tried first. habit-hooks-disable non-essential-comment
 const THUMBNAIL_CANDIDATE_TIMES_MS = [500, 1000, 0];
@@ -72,9 +48,9 @@ const getVideoThumbnail = async (uri: string): Promise<VideoThumbnail> => {
 export const getThumbnailUri = async (
   // eslint-disable-next-line coding-guide/no-explicit-undefined-optional -- public API: `?` impossible before required params, callers may pass undefined
   uri: string | null | undefined,
-  mediaType: MediaType
+  mediaType: tsCommon.MediaType
 ): Promise<string> => {
-  if (isBlank(uri)) return '';
+  if (tsCommon.isBlank(uri)) return '';
   if (mediaType === 'image') {
     return uri;
   } else if (mediaType === 'video') {
