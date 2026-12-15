@@ -8,10 +8,10 @@ export const useTimeoutToggle = (timeoutMs: number) => {
   const onStartLoading = useCallback(() => {
     clearTimeout(timeoutRef.current ?? undefined);
 
-    toggleLoading();
+    toggleLoading(true);
 
     timeoutRef.current = setTimeout(() => {
-      toggleLoading();
+      toggleLoading(false);
       timeoutRef.current = null;
     }, timeoutMs);
   }, [timeoutMs, toggleLoading]);

@@ -37,7 +37,7 @@ describe('useTimeoutToggle', () => {
     expect(result.current[0]).toBe(false);
   });
 
-  it('toggles again when restarted while loading, with a single pending timeout', async () => {
+  it('stays loading for a full new timeout when restarted while loading', async () => {
     // arrange
     const { result } = await renderHook(() => useTimeoutToggle(TIMEOUT_MS));
     await act(async () => result.current[1]());
@@ -53,8 +53,8 @@ describe('useTimeoutToggle', () => {
     await advance(TIMEOUT_MS * 2);
 
     // assert
-    expect([isLoadingAfterRestart, isLoadingJustBefore, isLoadingAfterTimeout]).toEqual([false, false, true]);
-    expect(result.current[0]).toBe(true);
+    expect([isLoadingAfterRestart, isLoadingJustBefore, isLoadingAfterTimeout]).toEqual([true, true, false]);
+    expect(result.current[0]).toBe(false);
   });
 
   it('cancels the pending timeout on unmount', async () => {
