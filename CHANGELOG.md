@@ -1,3 +1,10 @@
+## [4.3.1](https://github.com/Lichens-Innovation/react-native-common/compare/v4.3.0...v4.3.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** resolve css-what, glob and minimatch CVEs, reuse ts-common helpers ([#85](https://github.com/Lichens-Innovation/react-native-common/issues/85)) ([c78b384](https://github.com/Lichens-Innovation/react-native-common/commit/c78b384a74a3c2f1cb241eecf621f88f2184dc29))
+
 # [4.3.0](https://github.com/Lichens-Innovation/react-native-common/compare/v4.2.8...v4.3.0) (2026-12-04)
 
 
