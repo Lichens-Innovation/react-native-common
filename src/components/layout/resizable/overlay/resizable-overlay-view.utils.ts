@@ -37,8 +37,9 @@ export const computeResizableOverlayLayoutValues = ({
 
   const computedMinHeight = height * minForegroundRatio;
   const computedMaxHeightFromContainer = height * maxForegroundRatio;
-  const computedMaxHeightFromAspectRatio =
-    foregroundContentAspectRatio !== undefined ? width / foregroundContentAspectRatio : Number.POSITIVE_INFINITY;
+  const computedMaxHeightFromAspectRatio = isNullish(foregroundContentAspectRatio)
+    ? Number.POSITIVE_INFINITY
+    : width / foregroundContentAspectRatio;
   const computedMaxHeight = Math.max(
     computedMinHeight,
     Math.min(computedMaxHeightFromContainer, computedMaxHeightFromAspectRatio)
@@ -77,7 +78,8 @@ export const fitOverlayToAspectRatio = ({
   aspectRatio,
 }: FitOverlayToAspectRatioArgs): OverlaySize => {
   'worklet';
-  if (aspectRatio === undefined) {
+  // `typeof`, not isNullish: this runs on the UI thread, where calling a non-worklet function crashes. habit-hooks-disable non-essential-comment
+  if (typeof aspectRatio !== 'number') {
     return { height: overlayHeight };
   }
 

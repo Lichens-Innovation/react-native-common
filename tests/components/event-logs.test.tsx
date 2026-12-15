@@ -1,3 +1,4 @@
+import { isNullish } from '@lichens-innovation/ts-common';
 import Clipboard from '@react-native-clipboard/clipboard';
 import { act, fireEvent, renderHook, screen } from '@testing-library/react-native';
 import { format } from 'date-fns';
@@ -13,7 +14,8 @@ import {
   useLogsActions,
   type LogEntry,
 } from '@lib';
-import { renderWithProviders, TestProviders } from './render-with-providers';
+import { renderWithProviders } from './render-with-providers';
+import { TestProviders } from './test-providers';
 
 interface MockLogFileEntry {
   name: string;
@@ -457,7 +459,7 @@ describe('EventLogsScreen', () => {
 
     // act
     await fireEvent.press(screen.getByText('common:delete'));
-    const isDialogShown = screen.queryByText('common:deleteAllLogsFilesConfirmation') !== null;
+    const isDialogShown = !isNullish(screen.queryByText('common:deleteAllLogsFilesConfirmation'));
     await fireEvent.press(screen.getByText('common:ok'));
     await flushPromises();
 

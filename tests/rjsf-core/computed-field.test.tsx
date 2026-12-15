@@ -1,3 +1,4 @@
+import { isNullish } from '@lichens-innovation/ts-common';
 import type { RJSFSchema, UiSchema } from '@rjsf/utils';
 import { fireEvent, screen } from '@testing-library/react-native';
 import { renderForm, renderWithProviders, testI18n } from './render-with-providers';
@@ -151,7 +152,7 @@ describe('ComputedField', () => {
 
       // assert
       // eslint-disable-next-line coding-guide/prefer-role-query-over-testid -- an absent affix (empty/non-string unit) has no text to query; Paper's affix node is only reachable by testID
-      expect(screen.queryByTestId('right-affix-adornment-text') !== null).toBe(shown);
+      expect(!isNullish(screen.queryByTestId('right-affix-adornment-text'))).toBe(shown);
       if (shown) expect(screen.getByText(unit)).toBeOnTheScreen();
     });
 
@@ -182,7 +183,7 @@ describe('ComputedField', () => {
         });
 
         // assert
-        expect(screen.queryByLabelText('Show formula') !== null).toBe(shown);
+        expect(!isNullish(screen.queryByLabelText('Show formula'))).toBe(shown);
       }
     );
   });

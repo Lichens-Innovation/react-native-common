@@ -1,3 +1,4 @@
+import { isNullish } from '@lichens-innovation/ts-common';
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react-native';
 import { BackHandler, Pressable, Text } from 'react-native';
 import { PaperProvider } from 'react-native-paper';
@@ -217,7 +218,7 @@ describe('SnackbarProvider / useSnackbar / showSnackbarGlobal', () => {
 
     // act
     await fireEvent.press(screen.getByRole('button', { name: 'show-Saved' }));
-    const isShownSynchronously = screen.queryByText('Saved') !== null;
+    const isShownSynchronously = !isNullish(screen.queryByText('Saved'));
     await runIdle();
 
     // assert
@@ -241,7 +242,7 @@ describe('SnackbarProvider / useSnackbar / showSnackbarGlobal', () => {
     await act(async () => {
       jest.advanceTimersByTime(expectedVisibleMs - 1);
     });
-    const isVisibleJustBefore = screen.queryByText('Hello') !== null;
+    const isVisibleJustBefore = !isNullish(screen.queryByText('Hello'));
     await act(async () => {
       jest.advanceTimersByTime(1);
     });
@@ -281,7 +282,7 @@ describe('SnackbarProvider / useSnackbar / showSnackbarGlobal', () => {
     // act
     await act(async () => showSnackbarGlobal('Global', 500));
     await runIdle();
-    const isShown = screen.queryByText('Global') !== null;
+    const isShown = !isNullish(screen.queryByText('Global'));
     await act(async () => {
       jest.advanceTimersByTime(500);
     });

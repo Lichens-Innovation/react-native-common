@@ -59,15 +59,14 @@ export const ResizableOverlayView: FunctionComponent<ResizableOverlayViewProps> 
 
   // Read shared values directly in each updater: Reanimated only tracks those in the updater's own closure, habit-hooks-disable non-essential-comment
   // not those hidden behind a nested worklet function (the style would never update). habit-hooks-disable non-essential-comment
-  const overlayAnimatedStyle = useAnimatedStyle(() => {
-    const { height, width } = fitOverlayToAspectRatio({
+  const overlayAnimatedStyle = useAnimatedStyle(() =>
+    fitOverlayToAspectRatio({
       overlayHeight: overlayHeight.value,
       containerWidth: containerWidth.value,
       minHeight: minHeight.value,
       aspectRatio: foregroundContentAspectRatio,
-    });
-    return width !== undefined ? { height, width } : { height };
-  });
+    })
+  );
 
   const dragHandleContainerAnimatedStyle = useAnimatedStyle(() =>
     computeOverlayHandlePosition({

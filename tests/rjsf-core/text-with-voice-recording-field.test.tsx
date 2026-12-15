@@ -1,3 +1,4 @@
+import { isNullish } from '@lichens-innovation/ts-common';
 import type { RJSFSchema, UiSchema } from '@rjsf/utils';
 import { fireEvent, screen } from '@testing-library/react-native';
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
@@ -9,7 +10,7 @@ const schema = (title: string | null = 'Notes', required = false): RJSFSchema =>
   properties: {
     note: {
       type: 'object',
-      ...(title === null ? {} : { title }),
+      ...(isNullish(title) ? {} : { title }),
       properties: { text: { type: 'string' }, recordings: { type: 'array', items: { type: 'string' } } },
     },
   },

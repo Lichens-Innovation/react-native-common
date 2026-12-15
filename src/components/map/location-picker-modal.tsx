@@ -2,33 +2,12 @@ import { FunctionComponent, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Button, Modal, Portal } from 'react-native-paper';
 import { useTranslation } from 'react-i18next';
-import MapView, { Marker, PROVIDER_GOOGLE, type LatLng, type MapViewProps, type Region } from 'react-native-maps';
+import MapView, { Marker, PROVIDER_GOOGLE, type LatLng, type MapViewProps } from 'react-native-maps';
 import { useAppTheme } from '../../theme/theme.index';
+import { buildRegion, geoJsonPointToLatLng, type GeoJsonPoint } from './location-picker-modal.utils';
 import { useUserLocation } from './use-user-location';
 
-export interface GeoJsonPoint {
-  type: 'Point';
-  /** [longitude, latitude] — GeoJSON spec order habit-hooks-disable non-essential-comment */
-  coordinates: [number, number];
-}
-
-export const geoJsonPointToLatLng = (point?: GeoJsonPoint | null): LatLng | null => {
-  if (!point || point.type !== 'Point' || !Array.isArray(point.coordinates) || point.coordinates.length !== 2) {
-    return null;
-  }
-  const [longitude, latitude] = point.coordinates;
-  if (typeof latitude !== 'number' || typeof longitude !== 'number') return null;
-  return { latitude, longitude };
-};
-
-const REGION_DELTA = 0.005;
 const PICK_MARKER_COLOR = '#FF7E46';
-
-const buildRegion = (coord: LatLng): Region => ({
-  ...coord,
-  latitudeDelta: REGION_DELTA,
-  longitudeDelta: REGION_DELTA,
-});
 
 export interface LocationPickerModalProps {
   initialPoint: GeoJsonPoint | null;

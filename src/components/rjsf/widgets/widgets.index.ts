@@ -15,4 +15,4 @@ export * from './textarea-widget';
 export * from './time-widget';
 export * from './image-video-gallery-widget';
 export * from './label-widget';
-export * from './multi-select-widget';
+export * from './multi-select/multi-select-widget';

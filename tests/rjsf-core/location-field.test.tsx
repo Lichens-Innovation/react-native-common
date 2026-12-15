@@ -1,14 +1,16 @@
+import { isNullish } from '@lichens-innovation/ts-common';
 import { logger } from '@lib';
 import type { RJSFSchema, UiSchema } from '@rjsf/utils';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
 import * as Location from 'expo-location';
-import { findAllByProp, renderForm, showSnackbarMessageMock } from './render-with-providers';
+import { findAllByProp, renderForm } from './render-with-providers';
+import { showSnackbarMessageMock } from './test-providers';
 
 const schema = (title: string | null = 'Position', required = false): RJSFSchema => ({
   type: 'object',
   required: required ? ['loc'] : [],
   properties: {
-    loc: { type: 'object', ...(title === null ? {} : { title }), properties: { coordinates: { type: 'object' } } },
+    loc: { type: 'object', ...(isNullish(title) ? {} : { title }), properties: { coordinates: { type: 'object' } } },
   },
 });
 

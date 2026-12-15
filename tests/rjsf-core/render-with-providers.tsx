@@ -1,11 +1,9 @@
-import { LIGHT_THEME, SnackbarContext } from '@lib';
 import { RjsfPaperRenderer, type RjsfPaperRendererProps } from '@lib/rjsf';
 import { render, screen } from '@testing-library/react-native';
 import i18next, { type i18n } from 'i18next';
-import type { PropsWithChildren, ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import { initReactI18next } from 'react-i18next';
-import { PaperProvider } from 'react-native-paper';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { TestProviders } from './test-providers';
 
 // No resources: t('common:a.b') resolves to the bare key 'a.b', which keeps assertions independent of copy. habit-hooks-disable non-essential-comment
 export const testI18n: i18n = i18next.createInstance();
@@ -17,24 +15,7 @@ void testI18n.use(initReactI18next).init({
   initAsync: false,
 });
 
-const INITIAL_METRICS = {
-  frame: { x: 0, y: 0, width: 400, height: 800 },
-  insets: { top: 0, left: 0, right: 0, bottom: 0 },
-};
-
-export const showSnackbarMessageMock = jest.fn();
-
-const Providers = ({ children }: PropsWithChildren) => (
-  <SafeAreaProvider initialMetrics={INITIAL_METRICS}>
-    <PaperProvider theme={LIGHT_THEME}>
-      <SnackbarContext.Provider value={{ showSnackbarMessage: showSnackbarMessageMock }}>
-        {children}
-      </SnackbarContext.Provider>
-    </PaperProvider>
-  </SafeAreaProvider>
-);
-
-export const renderWithProviders = (ui: ReactElement) => render(ui, { wrapper: Providers });
+export const renderWithProviders = (ui: ReactElement) => render(ui, { wrapper: TestProviders });
 
 interface FormProps extends Omit<RjsfPaperRendererProps, 'i18n'> {
   i18n?: i18n;

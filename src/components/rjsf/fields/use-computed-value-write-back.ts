@@ -1,3 +1,4 @@
+import { isNullish } from '@lichens-innovation/ts-common';
 import type { FieldPathList, FieldProps, RJSFSchema } from '@rjsf/utils';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 
@@ -35,7 +36,7 @@ export const useComputedValueWriteBack = ({
     hasSettledFirstPassRef.current = true;
     const storedIsUsable = typeof formData === 'number' && Number.isFinite(formData);
 
-    if (computed === null) {
+    if (isNullish(computed)) {
       if (formData === undefined || isFirstPass) return;
       onChange(undefined, fieldPath, undefined, baseId);
       return;

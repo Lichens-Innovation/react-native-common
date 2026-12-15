@@ -41,7 +41,10 @@ export const useCameraSnackbar = (): CameraSnackbar => {
     [anim]
   );
 
-  useEffect(() => () => clearHideTimer(hideTimerRef), []);
+  useEffect(() => {
+    const onUnmount = () => clearHideTimer(hideTimerRef);
+    return onUnmount;
+  }, []);
 
   return { message, anim, show };
 };

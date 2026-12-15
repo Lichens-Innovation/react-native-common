@@ -17,7 +17,8 @@ export const useTimeoutToggle = (timeoutMs: number) => {
   }, [timeoutMs, toggleLoading]);
 
   useEffect(() => {
-    return () => clearTimeout(timeoutRef.current ?? undefined);
+    const onUnmount = () => clearTimeout(timeoutRef.current ?? undefined);
+    return onUnmount;
   }, []);
 
   return [isLoading, onStartLoading] as const;

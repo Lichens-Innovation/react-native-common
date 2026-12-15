@@ -5,7 +5,7 @@ import type { CameraCaptureContext } from './camera-capture.types';
 const ensureGalleryPermission = async (ctx: CameraCaptureContext): Promise<boolean> => {
   if (ctx.mediaPermission?.granted) return true;
   const response = await ctx.requestMediaPermission();
-  return response?.granted === true;
+  return response?.granted;
 };
 
 export const backupToGallery = async (ctx: CameraCaptureContext, uri: string): Promise<void> => {

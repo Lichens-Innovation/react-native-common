@@ -1,3 +1,4 @@
+import { isNullish } from '@lichens-innovation/ts-common';
 import { act, fireEvent, screen } from '@testing-library/react-native';
 import { Camera, CameraView } from 'expo-camera';
 import { StyleSheet, Text } from 'react-native';
@@ -13,7 +14,8 @@ import {
   SyntaxColoring,
   TabBarIcon,
 } from '@lib';
-import { ICON_GLYPH, renderWithProviders, TEST_THEME } from './render-with-providers';
+import { ICON_GLYPH, renderWithProviders } from './render-with-providers';
+import { TEST_THEME } from './test-providers';
 
 const { colors } = TEST_THEME;
 
@@ -196,7 +198,7 @@ describe('OrientationAwareTabButton', () => {
     await renderButton({ isLabelHidden });
 
     // assert
-    expect(screen.queryByText('Home') !== null).toBe(isVisible);
+    expect(!isNullish(screen.queryByText('Home'))).toBe(isVisible);
   });
 
   it('forwards press handlers', async () => {

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { Button, Icon, Text } from 'react-native-paper';
 import { useAppTheme } from '../../../theme/theme.index';
-import { geoJsonPointToLatLng, type GeoJsonPoint } from '../../map/location-picker-modal';
+import { geoJsonPointToLatLng, type GeoJsonPoint } from '../../map/location-picker-modal.utils';
 
 interface CoordinatePreviewProps {
   point: GeoJsonPoint | null;
