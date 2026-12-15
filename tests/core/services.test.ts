@@ -120,6 +120,24 @@ describe('services', () => {
       expect(finder.discoveredDevices).toEqual([{ name: 'cam-1', host: 'h' }]);
     });
 
+    it('calls onSuccess on every scan when the same device is resolved again', () => {
+      // arrange
+      const finder = new DeviceFinder();
+      const firstArgs = scanArgs();
+      const secondArgs = scanArgs();
+
+      // act
+      finder.scan(firstArgs);
+      lastZeroconf().handlers.resolved({ name: 'cam-1', host: 'h' });
+      finder.scan(secondArgs);
+      lastZeroconf().handlers.resolved({ name: 'cam-1', host: 'h' });
+
+      // assert
+      expect(firstArgs.onSuccess).toHaveBeenCalledTimes(1);
+      expect(secondArgs.onSuccess).toHaveBeenCalledTimes(1);
+      expect(finder.discoveredDevices).toEqual([{ name: 'cam-1', host: 'h' }]);
+    });
+
     it('calls onError with an Error after the timeout', () => {
       // arrange
       const finder = new DeviceFinder();
