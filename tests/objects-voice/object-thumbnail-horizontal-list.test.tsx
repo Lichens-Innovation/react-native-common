@@ -54,6 +54,18 @@ describe('ObjectThumbnailHorizontalList', () => {
       expect(screen.getAllByLabelText('icon-close')).toHaveLength(3);
     });
 
+    it('gives duplicate uris distinct React keys', async () => {
+      // arrange
+      const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+      // act
+      await renderList({ uris: ['file:///a.jpg', 'file:///a.jpg'] });
+
+      // assert
+      expect(errorSpy).not.toHaveBeenCalled();
+      errorSpy.mockRestore();
+    });
+
     it('calls onRemovePress with the uri of the pressed delete button', async () => {
       // arrange
       const onRemovePress = jest.fn();

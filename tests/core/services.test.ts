@@ -182,6 +182,57 @@ describe('services', () => {
       expect(zeroconf.removeDeviceListeners).toHaveBeenCalled();
       expect(args.onSuccess).toHaveBeenCalled();
     });
+
+    it('replaces the pending timeout when scanning again', () => {
+      // arrange
+      const finder = new DeviceFinder();
+      const first = scanArgs({ timeoutMs: 500 });
+      const second = scanArgs({ timeoutMs: 500 });
+      finder.scan(first);
+      jest.advanceTimersByTime(400);
+
+      // act
+      finder.scan(second);
+      jest.advanceTimersByTime(499);
+      const wasReportedEarly = second.onError.mock.calls.length > 0;
+      jest.advanceTimersByTime(1);
+
+      // assert
+      expect(wasReportedEarly).toBe(false);
+      expect(first.onError).not.toHaveBeenCalled();
+      expect(second.onError).toHaveBeenCalledTimes(1);
+      expect(jest.getTimerCount()).toBe(0);
+    });
+
+    it('is no longer scanning once zeroconf stops', () => {
+      // arrange
+      const finder = new DeviceFinder();
+      finder.scan(scanArgs());
+      lastZeroconf().handlers.start();
+
+      // act
+      lastZeroconf().handlers.stop();
+
+      // assert
+      expect(finder.isScanning).toBe(false);
+    });
+
+    it('reports a scan that cannot start and leaves no timeout behind', () => {
+      // arrange
+      const finder = new DeviceFinder();
+      const args = scanArgs();
+      mockLogger.info.mockImplementation((message: string) => {
+        if (message.includes('Starting scan')) throw new Error('cannot start');
+      });
+
+      // act
+      finder.scan(args);
+      mockLogger.info.mockReset();
+
+      // assert
+      expect(args.onError).toHaveBeenCalledWith(expect.objectContaining({ message: 'cannot start' }));
+      expect(jest.getTimerCount()).toBe(0);
+    });
   });
 
   describe('nativeFileSystem', () => {
