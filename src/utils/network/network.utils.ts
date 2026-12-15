@@ -1,4 +1,4 @@
-import { isBlank, REGEX_IPV4 } from '@lichens-innovation/ts-common';
+import { isBlank, isValidIpv4 } from '@lichens-innovation/ts-common';
 import { addEventListener, NetInfoState, NetInfoSubscription } from '@react-native-community/netinfo';
 import { AxiosError, isAxiosError } from 'axios';
 
@@ -38,10 +38,7 @@ export const isAxiosNetworkError = (error: unknown): boolean => {
   return AxiosError.ERR_NETWORK === code;
 };
 
-export const isValidIpAddressV4 = (ip?: string | null): boolean => {
-  if (isBlank(ip)) {
-    return false;
-  }
-
-  return REGEX_IPV4.test(ip);
-};
+/** habit-hooks-disable non-essential-comment
+ * @deprecated Import `isValidIpv4` from `@lichens-innovation/ts-common` instead.
+ */
+export const isValidIpAddressV4 = isValidIpv4;

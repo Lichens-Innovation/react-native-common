@@ -18,7 +18,7 @@ describe('LogFileListItem', () => {
   it.each`
     uri                     | info                                                  | title      | description
     ${'file:///logs/a.txt'} | ${{ modificationTime: MODIFIED_AT, size: 500 }}       | ${'a.txt'} | ${'2024-03-15 14:30:45 [ 500 B ]'}
-    ${'file:///logs/a.txt'} | ${{ modificationTime: MODIFIED_AT, size: 2000 }}      | ${'a.txt'} | ${'2024-03-15 14:30:45 [ 2 kB ]'}
+    ${'file:///logs/a.txt'} | ${{ modificationTime: MODIFIED_AT, size: 2000 }}      | ${'a.txt'} | ${'2024-03-15 14:30:45 [ 1.95 KB ]'}
     ${'b.txt'}              | ${{ modificationTime: MODIFIED_AT, size: undefined }} | ${'b.txt'} | ${'2024-03-15 14:30:45 [ 0 B ]'}
     ${'c.txt'}              | ${{}}                                                 | ${'c.txt'} | ${'2025-01-02 03:04:05 [  ]'}
     ${'d.txt'}              | ${{ modificationTime: undefined, size: 1 }}           | ${'d.txt'} | ${`${format(new Date(0), 'yyyy-MM-dd HH:mm:ss')} [ 1 B ]`}

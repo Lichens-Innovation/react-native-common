@@ -15,7 +15,7 @@ describe('describeLogFile', () => {
 
   it.each`
     scenario                         | file                                                            | expected
-    ${'date and size'}               | ${{ modificationTime: MODIFIED_AT.getTime(), size: 2000 }}      | ${'2024-03-15 14:30:45 [ 2 kB ]'}
+    ${'date and size'}               | ${{ modificationTime: MODIFIED_AT.getTime(), size: 2000 }}      | ${'2024-03-15 14:30:45 [ 1.95 KB ]'}
     ${'zero for an undefined size'}  | ${{ modificationTime: MODIFIED_AT.getTime(), size: undefined }} | ${'2024-03-15 14:30:45 [ 0 B ]'}
     ${'now and no size when absent'} | ${{}}                                                           | ${'2025-01-02 03:04:05 [  ]'}
   `('should describe $scenario', ({ file, expected }) => {

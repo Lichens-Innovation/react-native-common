@@ -414,7 +414,7 @@ describe('EventLogsScreen', () => {
     const titles = screen.getAllByText(new RegExp(`^${LOG_PREFIX}`)).map((node) => node.props.children);
     expect(titles).toEqual([`${LOG_PREFIX}-new.txt`, `${LOG_PREFIX}-old.txt`]);
     expect(screen.queryByText('not-a-log.txt')).toBeNull();
-    expect(screen.getByText(`${format(MODIFIED_AT, 'yyyy-MM-dd HH:mm:ss')} [ 2.05 kB ]`)).toBeOnTheScreen();
+    expect(screen.getByText(`${format(MODIFIED_AT, 'yyyy-MM-dd HH:mm:ss')} [ 2 KB ]`)).toBeOnTheScreen();
     expect(screen.getByText(`${format(MODIFIED_AT - 1000, 'yyyy-MM-dd HH:mm:ss')} [ 10 B ]`)).toBeOnTheScreen();
   });
 
