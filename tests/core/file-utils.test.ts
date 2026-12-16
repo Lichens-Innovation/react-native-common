@@ -309,7 +309,7 @@ describe('file utils', () => {
       storage.removeItem('key');
 
       // assert
-      expect(mmkv.delete).toHaveBeenCalledWith('key');
+      expect(mmkv.remove).toHaveBeenCalledWith('key');
     });
 
     it('mmkvStorageForMobxPersist wraps MMKV in promises with null for missing values', async () => {
@@ -326,7 +326,7 @@ describe('file utils', () => {
       expect(mmkv.set).toHaveBeenCalledWith('k', 'v');
       expect(found).toBe('v');
       expect(missing).toBeNull();
-      expect(mmkv.delete).toHaveBeenCalledWith('k');
+      expect(mmkv.remove).toHaveBeenCalledWith('k');
     });
   });
 

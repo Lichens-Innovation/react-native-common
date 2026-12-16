@@ -22,6 +22,7 @@ Table of content
   - [Consume in a project](#consume-in-a-project)
     - [Adding the dependency to an existing mobile application](#adding-the-dependency-to-an-existing-mobile-application)
     - [Upgrading from 3.x (Expo SDK 54) to 4.x (Expo SDK 58)](#upgrading-from-3x-expo-sdk-54-to-4x-expo-sdk-58)
+    - [Upgrading from 4.x to 5.x (MMKV 4)](#upgrading-from-4x-to-5x-mmkv-4)
     - [Basic Usage Example](#basic-usage-example)
   - [Optional modules](#optional-modules)
     - [RJSF (`@lichens-innovation/react-native-common/rjsf`)](#rjsf-lichens-innovationreact-native-commonrjsf)
@@ -82,7 +83,7 @@ Depending on your Expo SDK version, here are the compatibility table for `react-
 | -------------- | ---------------- | ----------------------------------------------------- |
 | 1.x.y          | SDK 52, SDK 53   | Compatible with applications using Expo SDK 52 and 53 |
 | 2.x.y, 3.x.y   | SDK 54           | Compatible with applications using Expo SDK 54        |
-| 4.x.y          | SDK 58           | Compatible with applications using Expo SDK 58        |
+| 4.x.y, 5.x.y   | SDK 58           | Compatible with applications using Expo SDK 58        |
 
 ### Adding the dependency to an existing mobile application
 
@@ -105,6 +106,17 @@ Starting with Expo SDK 56, `expo-router` ships its own navigation implementation
 
 3. Remove `@react-navigation/native` from the application dependencies if nothing else requires it (it is no longer a peer dependency of this package).
 4. `NAVIGATION_DARK` / `NAVIGATION_LIGHT` themes are meant for the `ThemeProvider` exported by `expo-router/react-navigation`.
+
+### Upgrading from 4.x to 5.x (MMKV 4)
+
+Version 5.x requires `react-native-mmkv` 4, which is built on Nitro Modules. `react-native-web` is no longer a peer dependency.
+
+1. Upgrade `react-native-mmkv` to 4.x and add `react-native-nitro-modules` (>= 0.35.9) to the application dependencies.
+2. If the application uses MMKV directly, replace `new MMKV()` with `createMMKV()` and `.delete(key)` with `.remove(key)`.
+3. Rebuild the native application: this upgrade cannot be delivered through an OTA update.
+4. Remove `react-native-web` from the application dependencies if it does not target the web.
+
+Data written by MMKV 3 with the default instance stays in the same location, so no migration code is needed.
 
 ### Basic Usage Example
 

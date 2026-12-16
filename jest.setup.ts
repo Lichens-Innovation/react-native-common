@@ -35,13 +35,13 @@ jest.mock('expo-updates', () => ({
 }));
 
 jest.mock('react-native-mmkv', () => ({
-  MMKV: jest.fn().mockImplementation(() => ({
+  createMMKV: jest.fn().mockImplementation(() => ({
     set: jest.fn(),
     getString: jest.fn(),
     getNumber: jest.fn(),
     getBoolean: jest.fn(),
     getBuffer: jest.fn(),
-    delete: jest.fn(),
+    remove: jest.fn(),
     clearAll: jest.fn(),
     contains: jest.fn(),
     getAllKeys: jest.fn(() => []),

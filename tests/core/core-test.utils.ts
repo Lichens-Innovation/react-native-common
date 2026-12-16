@@ -1,4 +1,4 @@
-import { MMKV } from 'react-native-mmkv';
+import { createMMKV } from 'react-native-mmkv';
 import * as RNLogs from 'react-native-logs';
 
 interface MockLogger {
@@ -17,8 +17,8 @@ interface MockMmkv {
   getNumber: jest.Mock;
   getBoolean: jest.Mock;
   getBuffer: jest.Mock;
-  delete: jest.Mock;
+  remove: jest.Mock;
 }
 
 // the single MMKV instance created by the storage module when '@lib' is imported habit-hooks-disable non-essential-comment
-export const getMockMmkv = (): MockMmkv => jest.mocked(MMKV).mock.results[0]?.value as MockMmkv;
+export const getMockMmkv = (): MockMmkv => jest.mocked(createMMKV).mock.results[0]?.value as MockMmkv;

@@ -1,7 +1,7 @@
 import { isNullish } from '@lichens-innovation/ts-common';
-import { MMKV } from 'react-native-mmkv';
+import { createMMKV } from 'react-native-mmkv';
 
-const mmkvStorage = new MMKV();
+const mmkvStorage = createMMKV();
 
 const MMKV_PRIMITIVE_TYPES = ['boolean', 'number', 'string'];
 
@@ -44,7 +44,7 @@ const getItem = <T>(key: string, defaultValue: T): T => {
 };
 
 const removeItem = (key: string) => {
-  mmkvStorage.delete(key);
+  mmkvStorage.remove(key);
 };
 
 export const storage = {
@@ -65,7 +65,7 @@ export const mmkvStorageForMobxPersist = {
   },
 
   removeItem: (key: string): Promise<void> => {
-    mmkvStorage.delete(key);
+    mmkvStorage.remove(key);
     return Promise.resolve();
   },
 };
