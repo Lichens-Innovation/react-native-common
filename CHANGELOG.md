@@ -1,3 +1,17 @@
+# [5.0.0](https://github.com/Lichens-Innovation/react-native-common/compare/v4.3.1...v5.0.0) (2026-12-16)
+
+
+* feat!: require react-native-mmkv 4 and drop react-native-web peer ([#89](https://github.com/Lichens-Innovation/react-native-common/issues/89)) ([2ba81db](https://github.com/Lichens-Innovation/react-native-common/commit/2ba81db63aef43d7ca38755143b7f202722f66ff))
+
+
+### BREAKING CHANGES
+
+* requires react-native-mmkv >= 4.0.0 and
+react-native-nitro-modules >= 0.35.9, so consuming apps need a new native
+build. react-native-web is no longer a peer dependency.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
 ## [4.3.1](https://github.com/Lichens-Innovation/react-native-common/compare/v4.3.0...v4.3.1) (2026-12-15)
 
 
