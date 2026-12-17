@@ -76,7 +76,7 @@ export const DropDownMultiSelector: FunctionComponent<DropDownMultiSelectorProps
         maxHeight={300}
         labelField="label"
         valueField="value"
-        mode={modal ? 'modal' : 'default'}
+        mode={modal ? 'modal' : 'auto'} // 'default' centers the list on screen in landscape instead of anchoring it to the field
         placeholder={isFocused ? '' : placeholder}
         value={value}
         disable={disabled}

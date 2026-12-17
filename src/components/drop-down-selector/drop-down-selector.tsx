@@ -80,6 +80,7 @@ export const DropDownSelector: FunctionComponent<DropDownSelectorProps> = ({
         maxHeight={300}
         labelField="label"
         valueField="value"
+        mode="auto" // "default" centers the list on screen in landscape instead of anchoring it to the field
         placeholder={isFocused ? '' : placeholder}
         value={value}
         disable={disabled}

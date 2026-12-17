@@ -222,6 +222,14 @@ describe('DropDownSelector', () => {
     expect(screen.getByLabelText('dropdown-container-style')).toHaveTextContent('null');
   });
 
+  it('anchors the list to the field in every orientation with the auto mode', async () => {
+    // act
+    await renderSelector({}).utils;
+
+    // assert
+    expect(screen.getByLabelText('dropdown-mode')).toHaveTextContent('auto');
+  });
+
   describe('clear button', () => {
     it.each`
       showDeleteButton | value        | disabled     | isVisible | description
@@ -438,8 +446,8 @@ describe('DropDownMultiSelector', () => {
 
   it.each`
     modal        | expectedMode
-    ${undefined} | ${'default'}
-    ${false}     | ${'default'}
+    ${undefined} | ${'auto'}
+    ${false}     | ${'auto'}
     ${true}      | ${'modal'}
   `('uses dropdown mode $expectedMode when modal=$modal', async ({ modal, expectedMode }) => {
     // act
