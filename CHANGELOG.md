@@ -1,3 +1,10 @@
+## [5.0.1](https://github.com/Lichens-Innovation/react-native-common/compare/v5.0.0...v5.0.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **drop-down-selector:** anchor list to field in landscape ([d915a35](https://github.com/Lichens-Innovation/react-native-common/commit/d915a35619106fee5e67ded6fda1c8ad1e644c58))
+
 # [5.0.0](https://github.com/Lichens-Innovation/react-native-common/compare/v4.3.1...v5.0.0) (2026-12-16)
 
 
