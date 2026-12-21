@@ -22,9 +22,9 @@ class CommonStore {
       .catch((error: unknown) => logger.error('[CommonStore] Hydration failed', error));
 
     this.appStateSubscription = AppState.addEventListener('change', (nextAppState: AppStateStatus) => {
-      if (nextAppState === this.appStatus) return;
-
       runInAction(() => {
+        if (nextAppState === this.appStatus) return;
+
         logger.info(`[CommonStore] App state changed to ${nextAppState}`);
         this.appStatus = nextAppState;
       });
