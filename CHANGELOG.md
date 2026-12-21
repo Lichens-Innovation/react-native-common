@@ -1,3 +1,10 @@
+## [5.0.2](https://github.com/Lichens-Innovation/react-native-common/compare/v5.0.1...v5.0.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* **store:** compare app state inside runInAction ([#90](https://github.com/Lichens-Innovation/react-native-common/issues/90)) ([e68a38b](https://github.com/Lichens-Innovation/react-native-common/commit/e68a38b23615fa459672e7fc37a786b5559979e2))
+
 ## [5.0.1](https://github.com/Lichens-Innovation/react-native-common/compare/v5.0.0...v5.0.1) (2026-12-17)
 
 
