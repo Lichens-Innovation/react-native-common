@@ -164,7 +164,7 @@ describe('misc-utils', () => {
       // assert
       expect(result).toEqual([
         {
-          title: 'scope/pkg',
+          title: '@scope/pkg',
           version: '1.2.3',
           licenceType: 'MIT',
           repository: 'https://repo',
@@ -173,6 +173,21 @@ describe('misc-utils', () => {
         { title: 'plain', version: '4.0.0', licenceType: 'ISC', repository: '', licenseUrl: '' },
         { title: 'noversion', version: '', licenceType: 'BSD', repository: '', licenseUrl: '' },
       ]);
+    });
+
+    it.each`
+      id                      | title                 | version
+      ${'2g@1.0.1'}           | ${'2g'}               | ${'1.0.1'}
+      ${'@babel/core@7.29.7'} | ${'@babel/core'}      | ${'7.29.7'}
+      ${'pkg@1.0.0-rc.1'}     | ${'pkg'}              | ${'1.0.0-rc.1'}
+      ${'@scope/noversion'}   | ${'@scope/noversion'} | ${''}
+    `('splits "$id" into title "$title" and version "$version"', ({ id, title, version }) => {
+      // act
+      const [entry] = parseLicenceData({ [id]: { licenses: 'MIT' } });
+
+      // assert
+      expect(entry.title).toBe(title);
+      expect(entry.version).toBe(version);
     });
 
     it('maps null repository / licenseFile to ""', () => {

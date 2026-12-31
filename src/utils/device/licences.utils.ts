@@ -1,6 +1,3 @@
-const numberRegex = /\d+(\.\d+)*/;
-const atRegex = /(?:@)/gi;
-
 export interface LicenceEntry {
   licenses: string;
   repository?: string;
@@ -18,17 +15,30 @@ export interface LicenceDetail {
   licenseUrl: string;
 }
 
+interface NameAndVersion {
+  title: string;
+  version: string;
+}
+
+const splitNameAndVersion = (id: string): NameAndVersion => {
+  const separatorIndex = id.lastIndexOf('@');
+
+  if (separatorIndex <= 0) {
+    return { title: id, version: '' };
+  }
+
+  return { title: id.slice(0, separatorIndex), version: id.slice(separatorIndex + 1) };
+};
+
 export const parseLicenceData = (entries: Record<string, LicenceEntry>) => {
   const licences: LicenceDetail[] = [];
 
   for (const [id, licence] of Object.entries(entries)) {
-    const version = id.match(numberRegex);
-
-    const nameWithoutVersion = id.replace(atRegex, '').replace(version ? version[0] : '', '');
+    const { title, version } = splitNameAndVersion(id);
 
     licences.push({
-      title: nameWithoutVersion,
-      version: version ? version[0] : '',
+      title,
+      version,
       licenceType: licence.licenses,
       repository: licence.repository ?? '',
       licenseUrl: licence.licenseFile ?? '',
