@@ -1,3 +1,9 @@
+## [5.0.5](https://github.com/Lichens-Innovation/react-native-common/compare/v5.0.4...v5.0.5) (2026-12-31)
+
+### Bug Fixes
+
+* **dialogs:** drop fixed width on OK button ([#96](https://github.com/Lichens-Innovation/react-native-common/issues/96)) ([3489c42](https://github.com/Lichens-Innovation/react-native-common/commit/3489c4215b4f49c58a015cb1b68d7de77df64a93))
+
 ## [5.0.4](https://github.com/Lichens-Innovation/react-native-common/compare/v5.0.3...v5.0.4) (2026-12-31)
 
 ### Bug Fixes
