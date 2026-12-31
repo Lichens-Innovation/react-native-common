@@ -1,3 +1,9 @@
+## [5.0.3](https://github.com/Lichens-Innovation/react-native-common/compare/v5.0.2...v5.0.3) (2026-12-31)
+
+### Bug Fixes
+
+* **deps:** refresh lockfile for CVEs, minor/patch bumps, coding-guide 2.11.0 ([#94](https://github.com/Lichens-Innovation/react-native-common/issues/94)) ([d05a8c8](https://github.com/Lichens-Innovation/react-native-common/commit/d05a8c828454833199c88ae0f968ab8f45c796a3))
+
 ## [5.0.2](https://github.com/Lichens-Innovation/react-native-common/compare/v5.0.1...v5.0.2) (2026-12-21)
 
 
