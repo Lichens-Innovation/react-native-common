@@ -1,5 +1,5 @@
 import { RjsfPaperRenderer, type RjsfPaperRendererProps } from '@lib/rjsf';
-import { render, screen } from '@testing-library/react-native';
+import { render, screen, type RenderResult } from '@testing-library/react-native';
 import i18next, { type i18n } from 'i18next';
 import type { ReactElement } from 'react';
 import { initReactI18next } from 'react-i18next';
@@ -15,13 +15,14 @@ void testI18n.use(initReactI18next).init({
   initAsync: false,
 });
 
-export const renderWithProviders = (ui: ReactElement) => render(ui, { wrapper: TestProviders });
+export const renderWithProviders = (ui: ReactElement): Promise<RenderResult> => render(ui, { wrapper: TestProviders });
 
 interface FormProps extends Omit<RjsfPaperRendererProps, 'i18n'> {
   i18n?: i18n;
 }
 
-export const renderForm = (props: FormProps) => renderWithProviders(<RjsfPaperRenderer i18n={testI18n} {...props} />);
+export const renderForm = (props: FormProps): Promise<RenderResult> =>
+  renderWithProviders(<RjsfPaperRenderer i18n={testI18n} {...props} />);
 
 // Paper warns once per icon when no icon font package is installed (always the case under Jest). habit-hooks-disable non-essential-comment
 // eslint-disable-next-line no-console -- keep a handle on the real console.warn to forward non-icon warnings
