@@ -48,7 +48,7 @@ const expectedResponseHash = (params: Record<string, string>, method: string, pa
   return hash(`${ha1}:${params.nonce}:${params.nc}:${params.cnonce}:${params.qop}:${ha2}`);
 };
 
-describe('DigestAuth', () => {
+describe('digest-auth', () => {
   beforeAll(() => {
     axiosInstance.defaults.adapter = adapter;
   });

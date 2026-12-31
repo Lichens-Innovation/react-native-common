@@ -33,7 +33,7 @@ const renderProvider = async () => {
 const detailsInvalidations = (invalidate: jest.SpyInstance) =>
   invalidate.mock.calls.filter(([filters]) => JSON.stringify(filters?.queryKey) === JSON.stringify(DETAILS_QUERY_KEY));
 
-describe('WifiInfosProvider', () => {
+describe('wifi-infos-provider', () => {
   beforeEach(async () => {
     await setAppStatus('active');
   });

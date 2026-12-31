@@ -30,7 +30,7 @@ beforeEach(() => {
   jest.mocked(useAudioPlayerStatus).mockReturnValue({ playing: false, duration: 0, currentTime: 0 } as never);
 });
 
-describe('TextWithVoiceRecordingField', () => {
+describe('text-with-voice-recording-field', () => {
   describe('label & placeholder', () => {
     it.each`
       title      | required | uiExtra                               | expected

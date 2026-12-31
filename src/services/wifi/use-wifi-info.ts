@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert } from 'react-native';
 
-import { useSnackbar } from '../../components/snack-bar/snackbar-provider';
+import { useSnackbar } from '../../components/snack-bar/use-snackbar';
 import { logger } from '../../logger/logger';
 import { WifiDiagnoseQueryKey } from './query-keys';
 import {

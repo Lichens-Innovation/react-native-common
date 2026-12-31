@@ -23,7 +23,7 @@ const computedInput = () => allInputs()[allInputs().length - 1];
 const inputAt = (index: number) => allInputs()[index];
 const lastFormData = (onChange: jest.Mock) => onChange.mock.calls.at(-1)?.[0].formData;
 
-describe('ComputedField', () => {
+describe('computed-field', () => {
   describe('formula evaluation', () => {
     it.each`
       formula          | a     | b    | precision    | expected

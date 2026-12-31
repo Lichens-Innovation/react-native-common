@@ -116,9 +116,10 @@ export const computeOverlayHandlePosition = ({
 };
 
 const assertPositiveAspectRatio = (aspectRatio?: number) => {
-  if (!isNullish(aspectRatio) && (!Number.isFinite(aspectRatio) || aspectRatio <= 0)) {
-    throw new Error('foregroundContentAspectRatio must be greater than 0. Provided: ' + aspectRatio);
-  }
+  if (isNullish(aspectRatio)) return;
+  if (Number.isFinite(aspectRatio) && aspectRatio > 0) return;
+
+  throw new Error('foregroundContentAspectRatio must be greater than 0. Provided: ' + aspectRatio);
 };
 
 export const validateResizableOverlayProps = ({

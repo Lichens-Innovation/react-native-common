@@ -1,6 +1,6 @@
 import * as ImagePicker from 'expo-image-picker';
 import { useTranslation } from 'react-i18next';
-import { useSnackbar } from '../../components/snack-bar/snackbar-provider';
+import { useSnackbar } from '../../components/snack-bar/use-snackbar';
 import { logger } from '../../logger/logger';
 import { requestTakePhotoPermissions, toSinglePictureUri } from './camera-image-picker.utils';
 

@@ -20,164 +20,6 @@ const allText = () => {
   return parts.join('').replace(/\s+/g, '');
 };
 
-describe('RjsfPaperRenderer', () => {
-  it('forwards onChange with (event, fieldId)', async () => {
-    // arrange
-    const onChange = jest.fn();
-    await renderForm({ schema, formData: { name: 'Ann' }, onChange });
-    onChange.mockClear();
-
-    // act
-    await fireEvent.changeText(screen.getByDisplayValue('Ann'), 'Bob');
-
-    // assert
-    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ formData: { name: 'Bob' } }), 'root_name');
-  });
-
-  it('submits current form data via the Paper submit button', async () => {
-    // arrange
-    const onSubmit = jest.fn();
-    await renderForm({ schema, formData: { name: 'Ann', age: 3 }, onSubmit });
-
-    // act
-    await fireEvent.press(screen.getByText('Submit'));
-
-    // assert
-    expect(onSubmit).toHaveBeenCalledTimes(1);
-    expect(onSubmit.mock.calls[0][0].formData).toEqual({ name: 'Ann', age: 3 });
-  });
-
-  it('does not throw without onChange/onSubmit', async () => {
-    // arrange
-    await renderForm({ schema, formData: { name: 'Ann' } });
-
-    // act
-    await fireEvent.changeText(screen.getByDisplayValue('Ann'), 'X');
-    await fireEvent.press(screen.getByText('Submit'));
-
-    // assert
-    expect(screen.getByDisplayValue('X')).toBeOnTheScreen();
-  });
-
-  it('uses submitButtonOverrideLabel', async () => {
-    // act
-    await renderForm({ schema, submitButtonOverrideLabel: 'Save' });
-
-    // assert
-    expect(screen.getByText('Save')).toBeOnTheScreen();
-    expect(screen.queryByText('Submit')).toBeNull();
-  });
-
-  it.each`
-    absolute | spacers
-    ${true}  | ${1}
-    ${false} | ${0}
-  `(
-    'submitButtonAbsolutePosition=$absolute renders $spacers footer spacer(s) of insets.bottom + 96',
-    async ({ absolute, spacers }) => {
-      // arrange
-      const onSubmit = jest.fn();
-      await renderForm({ schema, submitButtonAbsolutePosition: absolute, onSubmit });
-
-      // act
-      await fireEvent.press(screen.getByText('Submit'));
-
-      // assert
-      expect(onSubmit).toHaveBeenCalledTimes(1);
-      expect(countHeight96()).toBe(spacers);
-    }
-  );
-
-  it('lets custom widgets override the theme widgets', async () => {
-    // arrange
-    const CustomText = ({ label }: WidgetProps) => <Text>custom:{label}</Text>;
-
-    // act
-    await renderForm({ schema, widgets: { TextWidget: CustomText } });
-
-    // assert
-    expect(screen.getByText('custom:Name')).toBeOnTheScreen();
-  });
-
-  it('lets custom templates override the Paper templates', async () => {
-    // arrange
-    const CustomObject = ({ title }: ObjectFieldTemplateProps) => <Text>object:{title ?? 'none'}</Text>;
-
-    // act
-    await renderForm({ schema: { ...schema, title: 'Root' }, templates: { ObjectFieldTemplate: CustomObject } });
-
-    // assert
-    expect(screen.getByText('object:Root')).toBeOnTheScreen();
-    expect(screen.queryByText('Name')).toBeNull();
-  });
-
-  it('lets custom fields be used alongside the theme fields, and passes formContext through', async () => {
-    // arrange
-    const MyField = ({ registry }: FieldProps) => <Text>ctx:{String(registry.formContext?.flag)}</Text>;
-
-    // act
-    await renderForm({
-      schema,
-      uiSchema: {
-        name: { 'ui:field': 'MyField' },
-        age: { 'ui:field': 'ComputedField', 'ui:options': { formula: '1+1' } },
-      },
-      fields: { MyField },
-      formContext: { flag: 'yes' },
-    });
-
-    // assert
-    expect(screen.getByText('ctx:yes')).toBeOnTheScreen();
-    expect(screen.getByDisplayValue('2')).toBeOnTheScreen();
-  });
-
-  it('translates rjsf strings through the given i18n instance', async () => {
-    // arrange
-    const i18n = i18next.createInstance();
-    await i18n.init({ lng: 'en', resources: { en: { rjsf: { addItem: 'Add a row' } } } });
-
-    // act
-    await renderForm({
-      schema: { type: 'object', properties: { list: { type: 'array', items: { type: 'string' } } } },
-      i18n,
-    });
-
-    // assert
-    expect(screen.getByLabelText('Add a row')).toBeOnTheScreen();
-  });
-
-  it('remounts the form (dropping uncontrolled edits) when i18n.language changes', async () => {
-    // arrange
-    const i18n = i18next.createInstance();
-    await i18n.init({ lng: 'en', resources: {} });
-    const ui = () => <RjsfPaperRenderer i18n={i18n} schema={schema} formData={{ name: 'Ann' }} />;
-    const { rerender } = await renderWithProviders(ui());
-    await fireEvent.changeText(screen.getByDisplayValue('Ann'), 'Edited');
-
-    // act
-    await i18n.changeLanguage('fr');
-    await rerender(ui());
-
-    // assert
-    expect(screen.getByDisplayValue('Ann')).toBeOnTheScreen();
-    expect(screen.queryByDisplayValue('Edited')).toBeNull();
-  });
-
-  it('keeps uncontrolled edits on re-render with the same formData object', async () => {
-    // arrange
-    const formData = { name: 'Ann' };
-    const ui = () => <RjsfPaperRenderer i18n={testI18n} schema={schema} formData={formData} />;
-    const { rerender } = await renderWithProviders(ui());
-    await fireEvent.changeText(screen.getByDisplayValue('Ann'), 'Edited');
-
-    // act
-    await rerender(ui());
-
-    // assert
-    expect(screen.getByDisplayValue('Edited')).toBeOnTheScreen();
-  });
-});
-
 const countHeight96 = () => {
   let count = 0;
   const walk = (node: unknown) => {
@@ -191,67 +33,227 @@ const countHeight96 = () => {
   return count;
 };
 
-describe('RjsfPaperRendererDebug', () => {
-  it('renders the form plus a JSON dump of the initial data', async () => {
-    // act
-    await renderWithProviders(<RjsfPaperRendererDebug i18n={testI18n} schema={schema} formData={{ name: 'Ann' }} />);
+describe('rjsf-paper-renderer', () => {
+  describe('RjsfPaperRenderer', () => {
+    it('forwards onChange with (event, fieldId)', async () => {
+      // arrange
+      const onChange = jest.fn();
+      await renderForm({ schema, formData: { name: 'Ann' }, onChange });
+      onChange.mockClear();
 
-    // assert
-    expect(screen.getByText('formDemo.formDataLabel')).toBeOnTheScreen();
-    expect(screen.getByDisplayValue('Ann')).toBeOnTheScreen();
-    expect(allText()).toContain('{"name":"Ann"}');
-  });
+      // act
+      await fireEvent.changeText(screen.getByDisplayValue('Ann'), 'Bob');
 
-  it('dumps {} when formData is undefined', async () => {
-    // act
-    await renderWithProviders(<RjsfPaperRendererDebug i18n={testI18n} schema={schema} />);
+      // assert
+      expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ formData: { name: 'Bob' } }), 'root_name');
+    });
 
-    // assert
-    expect(allText()).toContain('formDemo.formDataLabel{}');
-  });
+    it('submits current form data via the Paper submit button', async () => {
+      // arrange
+      const onSubmit = jest.fn();
+      await renderForm({ schema, formData: { name: 'Ann', age: 3 }, onSubmit });
 
-  it('updates the dump on change and forwards onChange', async () => {
-    // arrange
-    const onChange = jest.fn();
-    await renderWithProviders(
-      <RjsfPaperRendererDebug i18n={testI18n} schema={schema} formData={{ name: 'Ann' }} onChange={onChange} />
+      // act
+      await fireEvent.press(screen.getByText('Submit'));
+
+      // assert
+      expect(onSubmit).toHaveBeenCalledTimes(1);
+      expect(onSubmit.mock.calls[0][0].formData).toEqual({ name: 'Ann', age: 3 });
+    });
+
+    it('does not throw without onChange/onSubmit', async () => {
+      // arrange
+      await renderForm({ schema, formData: { name: 'Ann' } });
+
+      // act
+      await fireEvent.changeText(screen.getByDisplayValue('Ann'), 'X');
+      await fireEvent.press(screen.getByText('Submit'));
+
+      // assert
+      expect(screen.getByDisplayValue('X')).toBeOnTheScreen();
+    });
+
+    it('uses submitButtonOverrideLabel', async () => {
+      // act
+      await renderForm({ schema, submitButtonOverrideLabel: 'Save' });
+
+      // assert
+      expect(screen.getByText('Save')).toBeOnTheScreen();
+      expect(screen.queryByText('Submit')).toBeNull();
+    });
+
+    it.each`
+      absolute | spacers
+      ${true}  | ${1}
+      ${false} | ${0}
+    `(
+      'submitButtonAbsolutePosition=$absolute renders $spacers footer spacer(s) of insets.bottom + 96',
+      async ({ absolute, spacers }) => {
+        // arrange
+        const onSubmit = jest.fn();
+        await renderForm({ schema, submitButtonAbsolutePosition: absolute, onSubmit });
+
+        // act
+        await fireEvent.press(screen.getByText('Submit'));
+
+        // assert
+        expect(onSubmit).toHaveBeenCalledTimes(1);
+        expect(countHeight96()).toBe(spacers);
+      }
     );
 
-    // act
-    await fireEvent.changeText(screen.getByDisplayValue('Ann'), 'Bob');
+    it('lets custom widgets override the theme widgets', async () => {
+      // arrange
+      const CustomText = ({ label }: WidgetProps) => <Text>custom:{label}</Text>;
 
-    // assert
-    expect(allText()).toContain('{"name":"Bob"}');
-    expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ formData: { name: 'Bob' } }), 'root_name');
+      // act
+      await renderForm({ schema, widgets: { TextWidget: CustomText } });
+
+      // assert
+      expect(screen.getByText('custom:Name')).toBeOnTheScreen();
+    });
+
+    it('lets custom templates override the Paper templates', async () => {
+      // arrange
+      const CustomObject = ({ title }: ObjectFieldTemplateProps) => <Text>object:{title ?? 'none'}</Text>;
+
+      // act
+      await renderForm({ schema: { ...schema, title: 'Root' }, templates: { ObjectFieldTemplate: CustomObject } });
+
+      // assert
+      expect(screen.getByText('object:Root')).toBeOnTheScreen();
+      expect(screen.queryByText('Name')).toBeNull();
+    });
+
+    it('lets custom fields be used alongside the theme fields, and passes formContext through', async () => {
+      // arrange
+      const MyField = ({ registry }: FieldProps) => <Text>ctx:{String(registry.formContext?.flag)}</Text>;
+
+      // act
+      await renderForm({
+        schema,
+        uiSchema: {
+          name: { 'ui:field': 'MyField' },
+          age: { 'ui:field': 'ComputedField', 'ui:options': { formula: '1+1' } },
+        },
+        fields: { MyField },
+        formContext: { flag: 'yes' },
+      });
+
+      // assert
+      expect(screen.getByText('ctx:yes')).toBeOnTheScreen();
+      expect(screen.getByDisplayValue('2')).toBeOnTheScreen();
+    });
+
+    it('translates rjsf strings through the given i18n instance', async () => {
+      // arrange
+      const i18n = i18next.createInstance();
+      await i18n.init({ lng: 'en', resources: { en: { rjsf: { addItem: 'Add a row' } } } });
+
+      // act
+      await renderForm({
+        schema: { type: 'object', properties: { list: { type: 'array', items: { type: 'string' } } } },
+        i18n,
+      });
+
+      // assert
+      expect(screen.getByLabelText('Add a row')).toBeOnTheScreen();
+    });
+
+    it('remounts the form (dropping uncontrolled edits) when i18n.language changes', async () => {
+      // arrange
+      const i18n = i18next.createInstance();
+      await i18n.init({ lng: 'en', resources: {} });
+      const ui = () => <RjsfPaperRenderer i18n={i18n} schema={schema} formData={{ name: 'Ann' }} />;
+      const { rerender } = await renderWithProviders(ui());
+      await fireEvent.changeText(screen.getByDisplayValue('Ann'), 'Edited');
+
+      // act
+      await i18n.changeLanguage('fr');
+      await rerender(ui());
+
+      // assert
+      expect(screen.getByDisplayValue('Ann')).toBeOnTheScreen();
+      expect(screen.queryByDisplayValue('Edited')).toBeNull();
+    });
+
+    it('keeps uncontrolled edits on re-render with the same formData object', async () => {
+      // arrange
+      const formData = { name: 'Ann' };
+      const ui = () => <RjsfPaperRenderer i18n={testI18n} schema={schema} formData={formData} />;
+      const { rerender } = await renderWithProviders(ui());
+      await fireEvent.changeText(screen.getByDisplayValue('Ann'), 'Edited');
+
+      // act
+      await rerender(ui());
+
+      // assert
+      expect(screen.getByDisplayValue('Edited')).toBeOnTheScreen();
+    });
   });
 
-  it('resets the dump when the caller passes formData with different content', async () => {
-    // arrange
-    const ui = (formData: Record<string, unknown>) => (
-      <RjsfPaperRendererDebug i18n={testI18n} schema={schema} formData={formData} />
-    );
-    const { rerender } = await renderWithProviders(ui({ name: 'Ann' }));
-    await fireEvent.changeText(screen.getByDisplayValue('Ann'), 'Bob');
+  describe('RjsfPaperRendererDebug', () => {
+    it('renders the form plus a JSON dump of the initial data', async () => {
+      // act
+      await renderWithProviders(<RjsfPaperRendererDebug i18n={testI18n} schema={schema} formData={{ name: 'Ann' }} />);
 
-    // act
-    await rerender(ui({ name: 'Zed' }));
+      // assert
+      expect(screen.getByText('formDemo.formDataLabel')).toBeOnTheScreen();
+      expect(screen.getByDisplayValue('Ann')).toBeOnTheScreen();
+      expect(allText()).toContain('{"name":"Ann"}');
+    });
 
-    // assert
-    expect(allText()).toContain('{"name":"Zed"}');
-  });
+    it('dumps {} when formData is undefined', async () => {
+      // act
+      await renderWithProviders(<RjsfPaperRendererDebug i18n={testI18n} schema={schema} />);
 
-  it('keeps the edited dump when the caller passes a new but JSON-equal formData object', async () => {
-    // arrange
-    const ui = (formData: Record<string, unknown>) => (
-      <RjsfPaperRendererDebug i18n={testI18n} schema={schema} formData={formData} />
-    );
-    const { rerender } = await renderWithProviders(ui({ name: 'Ann' }));
-    await fireEvent.changeText(screen.getByDisplayValue('Ann'), 'Bob');
+      // assert
+      expect(allText()).toContain('formDemo.formDataLabel{}');
+    });
 
-    // act
-    await rerender(ui({ name: 'Ann' }));
+    it('updates the dump on change and forwards onChange', async () => {
+      // arrange
+      const onChange = jest.fn();
+      await renderWithProviders(
+        <RjsfPaperRendererDebug i18n={testI18n} schema={schema} formData={{ name: 'Ann' }} onChange={onChange} />
+      );
 
-    // assert
-    expect(allText()).toContain('{"name":"Bob"}');
+      // act
+      await fireEvent.changeText(screen.getByDisplayValue('Ann'), 'Bob');
+
+      // assert
+      expect(allText()).toContain('{"name":"Bob"}');
+      expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ formData: { name: 'Bob' } }), 'root_name');
+    });
+
+    it('resets the dump when the caller passes formData with different content', async () => {
+      // arrange
+      const ui = (formData: Record<string, unknown>) => (
+        <RjsfPaperRendererDebug i18n={testI18n} schema={schema} formData={formData} />
+      );
+      const { rerender } = await renderWithProviders(ui({ name: 'Ann' }));
+      await fireEvent.changeText(screen.getByDisplayValue('Ann'), 'Bob');
+
+      // act
+      await rerender(ui({ name: 'Zed' }));
+
+      // assert
+      expect(allText()).toContain('{"name":"Zed"}');
+    });
+
+    it('keeps the edited dump when the caller passes a new but JSON-equal formData object', async () => {
+      // arrange
+      const ui = (formData: Record<string, unknown>) => (
+        <RjsfPaperRendererDebug i18n={testI18n} schema={schema} formData={formData} />
+      );
+      const { rerender } = await renderWithProviders(ui({ name: 'Ann' }));
+      await fireEvent.changeText(screen.getByDisplayValue('Ann'), 'Bob');
+
+      // act
+      await rerender(ui({ name: 'Ann' }));
+
+      // assert
+      expect(allText()).toContain('{"name":"Bob"}');
+    });
   });
 });

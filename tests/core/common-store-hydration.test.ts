@@ -11,7 +11,7 @@ const loadLibInIsolation = () => {
   });
 };
 
-describe('commonStore hydration', () => {
+describe('common-store-hydration', () => {
   beforeEach(() => {
     jest.clearAllMocks();
   });

@@ -17,7 +17,7 @@ import { getMockLogger } from './core-test.utils';
 
 const mockLogger = getMockLogger();
 
-describe('misc utils', () => {
+describe('misc-utils', () => {
   beforeEach(() => {
     jest.clearAllMocks();
   });

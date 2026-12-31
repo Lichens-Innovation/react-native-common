@@ -13,7 +13,7 @@ beforeEach(() => {
   resetMediaMocks();
 });
 
-describe('RecordingPlayer', () => {
+describe('recording-player', () => {
   it.each`
     recordingUri
     ${null}

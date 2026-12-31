@@ -1,4 +1,4 @@
-import { JSX, PropsWithChildren, createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { JSX, PropsWithChildren, createContext, useCallback, useEffect, useState } from 'react';
 import { Snackbar } from 'react-native-paper';
 import { registerGlobalSnackbar } from './snackbar-provider.utils';
 import { SnackbarDurationsMs } from './snackbar.constants';
@@ -8,8 +8,6 @@ const DEFAULT_DURATION = SnackbarDurationsMs.SHORT;
 export const SnackbarContext = createContext({
   showSnackbarMessage: (_msg: string, _duration = DEFAULT_DURATION) => {},
 });
-
-export const useSnackbar = () => useContext(SnackbarContext);
 
 export const SnackbarProvider = ({ children }: PropsWithChildren): JSX.Element => {
   const [message, setMessage] = useState('');

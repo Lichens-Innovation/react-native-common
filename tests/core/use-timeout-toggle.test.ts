@@ -8,7 +8,7 @@ const advance = (ms: number) =>
     jest.advanceTimersByTime(ms);
   });
 
-describe('useTimeoutToggle', () => {
+describe('use-timeout-toggle', () => {
   beforeEach(() => {
     jest.useFakeTimers();
   });

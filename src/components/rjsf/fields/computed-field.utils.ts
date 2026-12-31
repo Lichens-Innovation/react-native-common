@@ -80,8 +80,11 @@ export const getRegistrySources = (registry?: Registry): RegistrySources => ({
  * it was read from. The number a formula wants is inside it. A fetch that found nothing leaves `data`
  * out, so `feature_uuid` alone also identifies one.
  */
-const isFetchedAnswer = (value: unknown): value is { data?: unknown } =>
-  value !== null && typeof value === 'object' && !Array.isArray(value) && ('data' in value || 'feature_uuid' in value);
+const isFetchedAnswer = (value: unknown): value is { data?: unknown } => {
+  if (value === null || typeof value !== 'object' || Array.isArray(value)) return false;
+
+  return 'data' in value || 'feature_uuid' in value;
+};
 
 /** habit-hooks-disable non-essential-comment
  * A live entry is the value the widget just parsed, one rjsf cycle ahead of rootData. Read it by
@@ -103,7 +106,9 @@ const readSourceValue = (slug: string, { rootData, live, idPrefix, idSeparator }
 const isNumericSource = (propType: RJSFSchema['type'], rawValue: unknown): boolean => {
   if (NUMERIC_SCHEMA_TYPES.includes(propType)) return true;
 
-  return propType === 'object' && (isFetchedAnswer(rawValue) || isNullish(rawValue));
+  if (propType !== 'object') return false;
+
+  return isFetchedAnswer(rawValue) || isNullish(rawValue);
 };
 
 const resolveVariable = (slug: string, sources: FormulaSources): UsedVar => {

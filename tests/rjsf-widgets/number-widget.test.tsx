@@ -6,7 +6,7 @@ import { getTextInput, renderWidget } from './render-widget';
 const NUMBER_SCHEMA = { type: 'number' } as const;
 const INTEGER_SCHEMA = { type: 'integer' } as const;
 
-describe('NumberWidget', () => {
+describe('number-widget', () => {
   it('renders the required label', async () => {
     // act
     await renderWidget(NumberWidget, { label: 'Depth', required: true, schema: NUMBER_SCHEMA });

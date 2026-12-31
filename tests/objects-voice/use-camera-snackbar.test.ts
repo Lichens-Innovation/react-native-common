@@ -9,7 +9,7 @@ const advance = (ms: number) =>
     jest.advanceTimersByTime(ms);
   });
 
-describe('useCameraSnackbar', () => {
+describe('use-camera-snackbar', () => {
   beforeEach(() => {
     jest.useFakeTimers();
     // animations finish at once, so only the visibility timer is left to observe habit-hooks-disable non-essential-comment

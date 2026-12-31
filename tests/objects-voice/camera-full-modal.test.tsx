@@ -97,7 +97,7 @@ const settlePendingPress = () => new Promise(setImmediate);
 
 const lastAlertButtons = (): AlertButton[] => alertSpy.mock.calls.at(-1)?.[2] ?? [];
 
-describe('CameraFullModal', () => {
+describe('camera-full-modal', () => {
   describe('camera permission', () => {
     it('renders nothing while the camera permission is still loading', async () => {
       // arrange

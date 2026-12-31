@@ -80,7 +80,7 @@
     "@commitlint/config-conventional": "21.3.0",
     "@eslint/js": "10.0.1",
     "@gorhom/bottom-sheet": "5.2.14",
-    "@lichens-innovation/eslint-plugin-coding-guide": "2.8.0",
+    "@lichens-innovation/eslint-plugin-coding-guide": "2.11.0",
     "@react-native-clipboard/clipboard": "1.17.2",
     "@react-native-community/datetimepicker": "9.2.1",
     "@react-native-community/netinfo": "12.0.1",

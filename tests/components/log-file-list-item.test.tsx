@@ -6,7 +6,7 @@ import { renderWithProviders } from './render-with-providers';
 
 const MODIFIED_AT = new Date(2024, 2, 15, 14, 30, 45).getTime();
 
-describe('LogFileListItem', () => {
+describe('log-file-list-item', () => {
   beforeEach(() => {
     jest.useFakeTimers({ now: new Date(2025, 0, 2, 3, 4, 5) });
   });

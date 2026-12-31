@@ -25,7 +25,7 @@ const compute = (rootData?: Record<string, unknown>, rootSchema?: object) =>
     idSeparator: '_',
   });
 
-describe('computed-field utils', () => {
+describe('computed-field-utils', () => {
   it('falls back to defaults without a uiSchema or registry', () => {
     expect(parseComputedFieldOptions()).toEqual({ formula: '', precision: 2, unit: undefined, showInfoButton: true });
     expect(getRegistrySources()).toEqual({ rootSchema: undefined, idPrefix: 'root', idSeparator: '_' });
