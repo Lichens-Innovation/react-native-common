@@ -434,19 +434,15 @@ describe('dialogs', () => {
     const okButtonWidth = (okText = 'common:ok') =>
       closestStyle(screen.getByText(okText), 'width', screen.getByText('common:cancel'));
 
-    it.each`
-      okLabel      | expectedWidth
-      ${undefined} | ${60}
-      ${'Delete'}  | ${undefined}
-    `('DialogOkCancel OK button width is $expectedWidth when okLabel=$okLabel', async ({ okLabel, expectedWidth }) => {
+    it.each([undefined, 'Delete'])('DialogOkCancel OK button has no fixed width when okLabel=%s', async (okLabel) => {
       // act
       await renderWithProviders(<DialogOkCancel isVisible okLabel={okLabel} onOk={jest.fn()} onCancel={jest.fn()} />);
 
       // assert
-      expect(okButtonWidth(okLabel)).toBe(expectedWidth);
+      expect(okButtonWidth(okLabel)).toBeUndefined();
     });
 
-    it('DialogSingleTextInput OK button is 60 wide', async () => {
+    it('DialogSingleTextInput OK button has no fixed width', async () => {
       // act
       await renderWithProviders(
         <DialogSingleTextInput
@@ -460,7 +456,7 @@ describe('dialogs', () => {
       );
 
       // assert
-      expect(okButtonWidth()).toBe(60);
+      expect(okButtonWidth()).toBeUndefined();
     });
   });
 
