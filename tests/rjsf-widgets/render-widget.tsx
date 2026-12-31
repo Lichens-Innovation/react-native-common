@@ -1,5 +1,5 @@
 import type { WidgetProps } from '@rjsf/utils';
-import { render, screen } from '@testing-library/react-native';
+import { render, screen, type RenderResult } from '@testing-library/react-native';
 import type { ComponentType, ReactElement } from 'react';
 import { View } from 'react-native';
 import { TestProviders } from './test-providers';
@@ -13,13 +13,18 @@ export const getWidgetHost = () => screen.getByLabelText(WIDGET_HOST_LABEL);
 // every text widget renders a single native input, whatever its value habit-hooks-disable non-essential-comment
 export const getTextInput = () => screen.getByDisplayValue(ANY_TEXT);
 
-export const renderWithProviders = (ui: ReactElement) =>
+export const renderWithProviders = (ui: ReactElement): Promise<RenderResult> =>
   render(<View accessibilityLabel={WIDGET_HOST_LABEL}>{ui}</View>, { wrapper: TestProviders });
 
 interface WidgetTestProps extends WidgetProps {
   onChange: jest.Mock;
   onBlur: jest.Mock;
   onFocus: jest.Mock;
+}
+
+interface WidgetRenderResult extends RenderResult {
+  props: WidgetTestProps;
+  rerenderWidget: (next: Partial<WidgetProps>) => ReturnType<RenderResult['rerender']>;
 }
 
 const makeWidgetProps = (overrides: Partial<WidgetProps> = {}): WidgetTestProps =>
@@ -46,7 +51,10 @@ const makeWidgetProps = (overrides: Partial<WidgetProps> = {}): WidgetTestProps 
     ...overrides,
   }) as WidgetTestProps;
 
-export const renderWidget = async (Widget: ComponentType<WidgetProps>, overrides: Partial<WidgetProps> = {}) => {
+export const renderWidget = async (
+  Widget: ComponentType<WidgetProps>,
+  overrides: Partial<WidgetProps> = {}
+): Promise<WidgetRenderResult> => {
   const props = makeWidgetProps(overrides);
   const widgetProps: WidgetProps = props;
   const result = await renderWithProviders(<Widget {...widgetProps} />);

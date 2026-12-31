@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, useWindowDimensions } from 'react-native';
 import { Button, Dialog } from 'react-native-paper';
 import { setClipboardTextContent } from '../../utils/device/clipboard.utils';
-import { useSnackbar } from '../snack-bar/snackbar-provider';
+import { useSnackbar } from '../snack-bar/use-snackbar';
 import { SyntaxColoring } from '../syntax/syntax-coloring';
 import { DialogFrame, type DialogFrameProps } from './dialog-frame';
 

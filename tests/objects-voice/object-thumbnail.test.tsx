@@ -15,7 +15,7 @@ jest.mock('../../src/utils/object.utils', () => ({
   getThumbnailUri: (...args: unknown[]) => mockGetThumbnailUri(...args),
 }));
 
-describe('ObjectThumbnail', () => {
+describe('object-thumbnail', () => {
   beforeEach(() => {
     mockGetThumbnailUri.mockReset().mockResolvedValue('file:///thumb.jpg');
   });

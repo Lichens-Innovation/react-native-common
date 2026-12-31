@@ -46,7 +46,7 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-describe('VoiceRecognitionTextInputSubmit', () => {
+describe('voice-recognition-text-input-submit', () => {
   it.each`
     value
     ${''}

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { commonLogsStore } from '../../../store/common-logs.store';
 import { setClipboardTextContent } from '../../../utils/device/clipboard.utils';
-import { useSnackbar } from '../../snack-bar/snackbar-provider';
+import { useSnackbar } from '../../snack-bar/use-snackbar';
 
 export const useLogsActions = () => {
   const { showSnackbarMessage } = useSnackbar();

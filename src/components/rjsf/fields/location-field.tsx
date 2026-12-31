@@ -8,7 +8,7 @@ import { useState, type FunctionComponent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAppTheme } from '../../../theme/theme.index';
 import { logger } from '../../../logger/logger.index';
-import { useSnackbar } from '../../snack-bar/snackbar-provider';
+import { useSnackbar } from '../../snack-bar/use-snackbar';
 import { LocationPickerModal } from '../../map/location-picker-modal';
 import type { GeoJsonPoint } from '../../map/location-picker-modal.utils';
 import { CoordinatePreview } from './coordinate-preview';

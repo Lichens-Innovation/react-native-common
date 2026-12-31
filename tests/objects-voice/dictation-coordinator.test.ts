@@ -16,7 +16,7 @@ const POLL_MAX_ATTEMPTS = 20;
 
 const owner = (id: string, overrides: { abort?: () => void } = {}) => ({ id, preempt: jest.fn(), ...overrides });
 
-describe('dictation coordinator', () => {
+describe('dictation-coordinator', () => {
   beforeEach(() => {
     jest.useFakeTimers();
     resetSpeechMocks();

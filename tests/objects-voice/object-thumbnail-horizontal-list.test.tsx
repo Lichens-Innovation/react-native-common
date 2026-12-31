@@ -33,7 +33,7 @@ beforeEach(() => {
   jest.mocked(getThumbnailAsync).mockResolvedValue({ uri: 'file:///thumb.jpg', width: 1, height: 1 });
 });
 
-describe('ObjectThumbnailHorizontalList', () => {
+describe('object-thumbnail-horizontal-list', () => {
   describe('list rendering', () => {
     it('renders nothing for an empty uri list', async () => {
       // act

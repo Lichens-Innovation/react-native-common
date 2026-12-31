@@ -62,7 +62,7 @@ beforeEach(() => {
   resetMediaMocks();
 });
 
-describe('CameraAndThumbnails', () => {
+describe('camera-and-thumbnails', () => {
   it('renders the thumbnails and a camera button, without a video button by default', async () => {
     // act
     await renderWidget();

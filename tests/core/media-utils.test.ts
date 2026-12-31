@@ -25,7 +25,7 @@ const mockManipulateSuccess = (resultUri = 'file:///out.jpg') => {
   return { saveAsync, renderAsync };
 };
 
-describe('media utils', () => {
+describe('media-utils', () => {
   beforeEach(() => {
     jest.clearAllMocks();
   });

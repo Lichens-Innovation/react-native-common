@@ -17,9 +17,10 @@ export const assertRatioInUnitRange = ({ name, value }: NamedRatio) => {
 };
 
 export const assertFiniteRatioInUnitRange = ({ name, value }: NamedRatio) => {
-  if (!isNullish(value) && (!Number.isFinite(value) || isOutsideUnitRange(value))) {
-    throw new Error(`${name} must be between 0 and 1. Provided: ${value}`);
-  }
+  if (isNullish(value)) return;
+  if (Number.isFinite(value) && !isOutsideUnitRange(value)) return;
+
+  throw new Error(`${name} must be between 0 and 1. Provided: ${value}`);
 };
 
 const assertRatioLessThan = (ratio: NamedRatio, bound: NamedRatio) => {

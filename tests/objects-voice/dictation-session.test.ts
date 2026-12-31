@@ -66,7 +66,7 @@ const startAwaitingAudio = async () => {
   return ctx;
 };
 
-describe('dictation session', () => {
+describe('dictation-session', () => {
   let warnSpy: jest.SpyInstance;
   let errorSpy: jest.SpyInstance;
 

@@ -1,7 +1,6 @@
-import { isNullish } from '@lichens-innovation/ts-common';
 import { useQueryClient } from '@tanstack/react-query';
 import { observer } from 'mobx-react-lite';
-import { createContext, PropsWithChildren, useContext, useEffect, useRef } from 'react';
+import { createContext, PropsWithChildren, useEffect, useRef } from 'react';
 import { logger } from '../../logger/logger';
 import { commonStore } from '../../store/store.index';
 import { WifiDiagnoseQueryKey } from './query-keys';
@@ -35,13 +34,3 @@ export const WifiInfosProvider = observer(({ children }: PropsWithChildren) => {
 
   return <WifiInfosContext.Provider value={value}>{children}</WifiInfosContext.Provider>;
 });
-
-export const useWifiInfosContext = (): WifiInfosContextType => {
-  const context = useContext(WifiInfosContext);
-
-  if (isNullish(context)) {
-    throw new Error('useWifiInfosContext must be used within a WifiInfosProvider');
-  }
-
-  return context;
-};

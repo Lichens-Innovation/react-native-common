@@ -22,7 +22,7 @@ const advance = (ms: number) =>
     jest.advanceTimersByTime(ms);
   });
 
-describe('SnackbarProvider replacement', () => {
+describe('snackbar-provider-replacement', () => {
   beforeEach(() => {
     jest.useFakeTimers();
   });

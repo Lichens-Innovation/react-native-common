@@ -4,7 +4,7 @@ import {
   type GeoJsonPoint,
 } from '../../src/components/map/location-picker-modal.utils';
 
-describe('location-picker-modal utils', () => {
+describe('location-picker-modal.utils', () => {
   it('should swap GeoJSON [longitude, latitude] into a LatLng', () => {
     // arrange
     const point: GeoJsonPoint = { type: 'Point', coordinates: [-73.5, 45.5] };

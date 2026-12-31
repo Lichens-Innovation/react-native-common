@@ -13,89 +13,91 @@ const SubmitProbe = ({ event }: SubmitProbeProps) => {
   return <Text onPress={() => submit(event)}>probe</Text>;
 };
 
-describe('FormSubmitContext', () => {
-  it('defaults to a no-op handler that does not throw', async () => {
-    // act
-    const { result } = await renderHook(() => useContext(FormSubmitContext));
+describe('form-submit-context', () => {
+  describe('FormSubmitContext', () => {
+    it('defaults to a no-op handler that does not throw', async () => {
+      // act
+      const { result } = await renderHook(() => useContext(FormSubmitContext));
 
-    // assert
-    expect(typeof result.current).toBe('function');
-    expect(() => result.current({})).not.toThrow();
-    expect(result.current()).toBeUndefined();
-  });
-});
-
-describe('SubmitButtonOptionsContext', () => {
-  it('defaults to inline submit button with no override label', async () => {
-    // act
-    const { result } = await renderHook(() => useContext(SubmitButtonOptionsContext));
-
-    // assert
-    expect(result.current).toEqual({ submitButtonAbsolutePosition: false, submitButtonOverrideLabel: null });
-  });
-});
-
-describe('RjsfPaperFormWrapper', () => {
-  it('provides a submit handler that forwards the event to onSubmit', async () => {
-    // arrange
-    const onSubmit = jest.fn();
-    const event = { foo: 'bar' };
-    await renderWithProviders(
-      <RjsfPaperFormWrapper onSubmit={onSubmit}>
-        <SubmitProbe event={event} />
-      </RjsfPaperFormWrapper>
-    );
-
-    // act
-    await fireEvent.press(screen.getByText('probe'));
-
-    // assert
-    expect(onSubmit).toHaveBeenCalledTimes(1);
-    expect(onSubmit).toHaveBeenCalledWith(event);
+      // assert
+      expect(typeof result.current).toBe('function');
+      expect(() => result.current({})).not.toThrow();
+      expect(result.current()).toBeUndefined();
+    });
   });
 
-  it('always calls the latest onSubmit after a re-render', async () => {
-    // arrange
-    const first = jest.fn();
-    const second = jest.fn();
-    const ui = (onSubmit: jest.Mock) => (
-      <RjsfPaperFormWrapper onSubmit={onSubmit}>
-        <SubmitProbe />
-      </RjsfPaperFormWrapper>
-    );
-    const { rerender } = await renderWithProviders(ui(first));
-    await rerender(ui(second));
+  describe('SubmitButtonOptionsContext', () => {
+    it('defaults to inline submit button with no override label', async () => {
+      // act
+      const { result } = await renderHook(() => useContext(SubmitButtonOptionsContext));
 
-    // act
-    await fireEvent.press(screen.getByText('probe'));
-
-    // assert
-    expect(first).not.toHaveBeenCalled();
-    expect(second).toHaveBeenCalledTimes(1);
+      // assert
+      expect(result.current).toEqual({ submitButtonAbsolutePosition: false, submitButtonOverrideLabel: null });
+    });
   });
 
-  it('does not throw when onSubmit is undefined', async () => {
-    // arrange
-    await renderWithProviders(
-      <RjsfPaperFormWrapper>
-        <SubmitProbe />
-      </RjsfPaperFormWrapper>
-    );
+  describe('RjsfPaperFormWrapper', () => {
+    it('provides a submit handler that forwards the event to onSubmit', async () => {
+      // arrange
+      const onSubmit = jest.fn();
+      const event = { foo: 'bar' };
+      await renderWithProviders(
+        <RjsfPaperFormWrapper onSubmit={onSubmit}>
+          <SubmitProbe event={event} />
+        </RjsfPaperFormWrapper>
+      );
 
-    // act & assert
-    await expect(fireEvent.press(screen.getByText('probe'))).resolves.not.toThrow();
-  });
+      // act
+      await fireEvent.press(screen.getByText('probe'));
 
-  it('passes View props through and renders children', async () => {
-    // act
-    await renderWithProviders(
-      <RjsfPaperFormWrapper testID="wrapper" accessibilityLabel="form wrapper">
-        <Text>child</Text>
-      </RjsfPaperFormWrapper>
-    );
+      // assert
+      expect(onSubmit).toHaveBeenCalledTimes(1);
+      expect(onSubmit).toHaveBeenCalledWith(event);
+    });
 
-    // assert
-    expect(screen.getByLabelText('form wrapper')).toHaveProp('testID', 'wrapper');
-    expect(screen.getByText('child')).toBeOnTheScreen();
+    it('always calls the latest onSubmit after a re-render', async () => {
+      // arrange
+      const first = jest.fn();
+      const second = jest.fn();
+      const ui = (onSubmit: jest.Mock) => (
+        <RjsfPaperFormWrapper onSubmit={onSubmit}>
+          <SubmitProbe />
+        </RjsfPaperFormWrapper>
+      );
+      const { rerender } = await renderWithProviders(ui(first));
+      await rerender(ui(second));
+
+      // act
+      await fireEvent.press(screen.getByText('probe'));
+
+      // assert
+      expect(first).not.toHaveBeenCalled();
+      expect(second).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not throw when onSubmit is undefined', async () => {
+      // arrange
+      await renderWithProviders(
+        <RjsfPaperFormWrapper>
+          <SubmitProbe />
+        </RjsfPaperFormWrapper>
+      );
+
+      // act & assert
+      await expect(fireEvent.press(screen.getByText('probe'))).resolves.not.toThrow();
+    });
+
+    it('passes View props through and renders children', async () => {
+      // act
+      await renderWithProviders(
+        <RjsfPaperFormWrapper testID="wrapper" accessibilityLabel="form wrapper">
+          <Text>child</Text>
+        </RjsfPaperFormWrapper>
+      );
+
+      // assert
+      expect(screen.getByLabelText('form wrapper')).toHaveProp('testID', 'wrapper');
+      expect(screen.getByText('child')).toBeOnTheScreen();
+    });
   });
 });

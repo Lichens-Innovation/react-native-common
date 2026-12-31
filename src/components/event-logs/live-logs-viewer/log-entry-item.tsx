@@ -7,7 +7,7 @@ import { LogEntry } from '../../../logger/logger.types';
 import { useLogEntryColor } from '../../../logger/use-log-entry-color';
 import { useAppTheme } from '../../../theme/theme';
 import { setClipboardTextContent } from '../../../utils/device/clipboard.utils';
-import { useSnackbar } from '../../snack-bar/snackbar-provider';
+import { useSnackbar } from '../../snack-bar/use-snackbar';
 import { formatLogMessage } from './logs-viewer.utils';
 
 interface LogEntryItemProps {

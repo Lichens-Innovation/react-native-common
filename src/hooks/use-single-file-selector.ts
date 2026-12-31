@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { useSnackbar } from '../components/snack-bar/snackbar-provider';
+import { useSnackbar } from '../components/snack-bar/use-snackbar';
 import { logger } from '../logger/logger';
 import { pickSingleFile } from '../utils/files/file-picker.utils';
 

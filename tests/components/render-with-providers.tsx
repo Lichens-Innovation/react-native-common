@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react-native';
+import { render, type RenderResult } from '@testing-library/react-native';
 import type { ReactElement } from 'react';
 import { TestProviders } from './test-providers';
 
@@ -25,7 +25,7 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-export const renderWithProviders = (ui: ReactElement) => render(ui, { wrapper: TestProviders });
+export const renderWithProviders = (ui: ReactElement): Promise<RenderResult> => render(ui, { wrapper: TestProviders });
 
 // Paper icons render a hidden "□" glyph under Jest (no icon font installed) habit-hooks-disable non-essential-comment
 export const ICON_GLYPH = '□';

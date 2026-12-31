@@ -18,7 +18,7 @@ import { getMockLogger, getMockMmkv } from './core-test.utils';
 const mmkv = getMockMmkv();
 const mockLogger = getMockLogger();
 
-describe('file utils', () => {
+describe('file-utils', () => {
   beforeEach(() => {
     jest.clearAllMocks();
   });

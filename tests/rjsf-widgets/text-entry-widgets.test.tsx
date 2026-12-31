@@ -10,248 +10,250 @@ const TEXT_ENTRY_WIDGETS: [string, ComponentType<WidgetProps>][] = [
   ['PasswordWidget', PasswordWidget],
 ];
 
-describe.each(TEXT_ENTRY_WIDGETS)('%s (shared text entry behaviour)', (_name, Widget) => {
-  it('appends " *" to the label when required', async () => {
-    // act
-    await renderWidget(Widget, { label: 'Name', required: true });
-
-    // assert
-    expect(screen.getAllByText('Name *')).not.toHaveLength(0);
-  });
-
-  it('shows the plain label when not required', async () => {
-    // act
-    await renderWidget(Widget, { label: 'Name' });
-
-    // assert
-    expect(screen.getAllByText('Name')).not.toHaveLength(0);
-  });
-
-  it.each`
-    value        | expected
-    ${'abc'}     | ${'abc'}
-    ${42}        | ${'42'}
-    ${0}         | ${'0'}
-    ${false}     | ${'false'}
-    ${undefined} | ${''}
-    ${null}      | ${''}
-  `('renders value $value as "$expected"', async ({ value, expected }) => {
-    // act
-    await renderWidget(Widget, { value });
-
-    // assert
-    expect(getTextInput().props.value).toBe(expected);
-  });
-
-  it('forwards the placeholder to the native input', async () => {
-    // act
-    await renderWidget(Widget, { placeholder: 'Type here' });
-
-    // assert
-    expect(getTextInput().props.placeholder).toBe('Type here');
-  });
-
-  it.each`
-    text     | emptyValue   | expected
-    ${'abc'} | ${undefined} | ${'abc'}
-    ${''}    | ${undefined} | ${undefined}
-    ${''}    | ${'EMPTY'}   | ${'EMPTY'}
-    ${''}    | ${null}      | ${null}
-    ${'  '}  | ${'EMPTY'}   | ${'EMPTY'}
-    ${' a '} | ${undefined} | ${' a '}
-  `(
-    'onChange receives $expected when typing "$text" (emptyValue $emptyValue)',
-    async ({ text, emptyValue, expected }) => {
-      // arrange
-      const { props } = await renderWidget(Widget, { value: 'old', options: { emptyValue } });
-
+describe('text-entry-widgets', () => {
+  describe.each(TEXT_ENTRY_WIDGETS)('%s (shared text entry behaviour)', (_name, Widget) => {
+    it('appends " *" to the label when required', async () => {
       // act
-      await fireEvent.changeText(getTextInput(), text);
+      await renderWidget(Widget, { label: 'Name', required: true });
 
       // assert
-      expect(props.onChange).toHaveBeenCalledTimes(1);
-      expect(props.onChange).toHaveBeenCalledWith(expected);
-      expect(props.onBlur).not.toHaveBeenCalled();
-    }
-  );
+      expect(screen.getAllByText('Name *')).not.toHaveLength(0);
+    });
 
-  it('calls onFocus and onBlur with the widget id and current value', async () => {
-    // arrange
-    const { props } = await renderWidget(Widget, { id: 'root_name', value: 'v1' });
+    it('shows the plain label when not required', async () => {
+      // act
+      await renderWidget(Widget, { label: 'Name' });
 
-    // act
-    await fireEvent(getTextInput(), 'focus');
-    await fireEvent(getTextInput(), 'blur');
+      // assert
+      expect(screen.getAllByText('Name')).not.toHaveLength(0);
+    });
 
-    // assert
-    expect(props.onFocus).toHaveBeenCalledWith('root_name', 'v1');
-    expect(props.onBlur).toHaveBeenCalledWith('root_name', 'v1');
+    it.each`
+      value        | expected
+      ${'abc'}     | ${'abc'}
+      ${42}        | ${'42'}
+      ${0}         | ${'0'}
+      ${false}     | ${'false'}
+      ${undefined} | ${''}
+      ${null}      | ${''}
+    `('renders value $value as "$expected"', async ({ value, expected }) => {
+      // act
+      await renderWidget(Widget, { value });
+
+      // assert
+      expect(getTextInput().props.value).toBe(expected);
+    });
+
+    it('forwards the placeholder to the native input', async () => {
+      // act
+      await renderWidget(Widget, { placeholder: 'Type here' });
+
+      // assert
+      expect(getTextInput().props.placeholder).toBe('Type here');
+    });
+
+    it.each`
+      text     | emptyValue   | expected
+      ${'abc'} | ${undefined} | ${'abc'}
+      ${''}    | ${undefined} | ${undefined}
+      ${''}    | ${'EMPTY'}   | ${'EMPTY'}
+      ${''}    | ${null}      | ${null}
+      ${'  '}  | ${'EMPTY'}   | ${'EMPTY'}
+      ${' a '} | ${undefined} | ${' a '}
+    `(
+      'onChange receives $expected when typing "$text" (emptyValue $emptyValue)',
+      async ({ text, emptyValue, expected }) => {
+        // arrange
+        const { props } = await renderWidget(Widget, { value: 'old', options: { emptyValue } });
+
+        // act
+        await fireEvent.changeText(getTextInput(), text);
+
+        // assert
+        expect(props.onChange).toHaveBeenCalledTimes(1);
+        expect(props.onChange).toHaveBeenCalledWith(expected);
+        expect(props.onBlur).not.toHaveBeenCalled();
+      }
+    );
+
+    it('calls onFocus and onBlur with the widget id and current value', async () => {
+      // arrange
+      const { props } = await renderWidget(Widget, { id: 'root_name', value: 'v1' });
+
+      // act
+      await fireEvent(getTextInput(), 'focus');
+      await fireEvent(getTextInput(), 'blur');
+
+      // assert
+      expect(props.onFocus).toHaveBeenCalledWith('root_name', 'v1');
+      expect(props.onBlur).toHaveBeenCalledWith('root_name', 'v1');
+    });
+
+    it('is editable by default', async () => {
+      // act
+      await renderWidget(Widget);
+
+      // assert
+      expect(getTextInput().props.editable).toBe(true);
+    });
+
+    it.each`
+      disabled | readonly
+      ${true}  | ${false}
+      ${false} | ${true}
+      ${true}  | ${true}
+    `('is not editable when disabled=$disabled readonly=$readonly', async ({ disabled, readonly }) => {
+      // act
+      await renderWidget(Widget, { disabled, readonly });
+
+      // assert
+      expect(getTextInput().props.editable).toBe(false);
+    });
   });
 
-  it('is editable by default', async () => {
-    // act
-    await renderWidget(Widget);
+  describe.each([
+    ['TextWidget', TextWidget],
+    ['TextareaWidget', TextareaWidget],
+  ] as [string, ComponentType<WidgetProps>][])('%s (label hiding)', (_name, Widget) => {
+    it.each`
+      label        | hideLabel
+      ${'Name'}    | ${true}
+      ${''}        | ${false}
+      ${'   '}     | ${false}
+      ${undefined} | ${false}
+    `('renders no label for label="$label" hideLabel=$hideLabel', async ({ label, hideLabel }) => {
+      // act
+      await renderWidget(Widget, { label, hideLabel, required: true });
 
-    // assert
-    expect(getTextInput().props.editable).toBe(true);
+      // assert
+      expect(screen.queryAllByText(/Name|\*/u)).toHaveLength(0);
+    });
+
+    it('clear button resets to emptyValue', async () => {
+      // arrange
+      const { props } = await renderWidget(Widget, { value: 'abc', options: { emptyValue: 'EMPTY' } });
+
+      // act
+      await fireEvent.press(screen.getByLabelText('common:close'));
+
+      // assert
+      expect(props.onChange).toHaveBeenCalledWith('EMPTY');
+    });
+
+    it.each`
+      value    | readonly | disabled
+      ${''}    | ${false} | ${false}
+      ${'   '} | ${false} | ${false}
+      ${'abc'} | ${true}  | ${false}
+    `('clear button is disabled for value "$value" readonly=$readonly', async ({ value, readonly, disabled }) => {
+      // arrange
+      const { props } = await renderWidget(Widget, { value, readonly, disabled });
+
+      // act
+      await fireEvent.press(screen.getByLabelText('common:close'));
+
+      // assert
+      expect(screen.getByLabelText('common:close')).toBeDisabled();
+      expect(props.onChange).not.toHaveBeenCalled();
+    });
   });
 
-  it.each`
-    disabled | readonly
-    ${true}  | ${false}
-    ${false} | ${true}
-    ${true}  | ${true}
-  `('is not editable when disabled=$disabled readonly=$readonly', async ({ disabled, readonly }) => {
-    // act
-    await renderWidget(Widget, { disabled, readonly });
+  describe.each([
+    ['TextWidget', TextWidget],
+    ['TextareaWidget', TextareaWidget],
+  ] as [string, ComponentType<WidgetProps>][])('%s (dictation input)', (_name, Widget) => {
+    it('renders a whitespace-only value as an empty input', async () => {
+      // act
+      await renderWidget(Widget, { value: '   ' });
 
-    // assert
-    expect(getTextInput().props.editable).toBe(false);
-  });
-});
+      // assert
+      expect(getTextInput().props.value).toBe('');
+    });
 
-describe.each([
-  ['TextWidget', TextWidget],
-  ['TextareaWidget', TextareaWidget],
-] as [string, ComponentType<WidgetProps>][])('%s (label hiding)', (_name, Widget) => {
-  it.each`
-    label        | hideLabel
-    ${'Name'}    | ${true}
-    ${''}        | ${false}
-    ${'   '}     | ${false}
-    ${undefined} | ${false}
-  `('renders no label for label="$label" hideLabel=$hideLabel', async ({ label, hideLabel }) => {
-    // act
-    await renderWidget(Widget, { label, hideLabel, required: true });
+    it('renders a value with surrounding spaces untouched', async () => {
+      // act
+      await renderWidget(Widget, { value: ' a ' });
 
-    // assert
-    expect(screen.queryAllByText(/Name|\*/u)).toHaveLength(0);
+      // assert
+      expect(getTextInput().props.value).toBe(' a ');
+    });
   });
 
-  it('clear button resets to emptyValue', async () => {
-    // arrange
-    const { props } = await renderWidget(Widget, { value: 'abc', options: { emptyValue: 'EMPTY' } });
+  describe('TextWidget', () => {
+    it('is single-line', async () => {
+      // act
+      await renderWidget(TextWidget);
 
-    // act
-    await fireEvent.press(screen.getByLabelText('common:close'));
-
-    // assert
-    expect(props.onChange).toHaveBeenCalledWith('EMPTY');
+      // assert
+      expect(getTextInput().props.multiline).toBeFalsy();
+    });
   });
 
-  it.each`
-    value    | readonly | disabled
-    ${''}    | ${false} | ${false}
-    ${'   '} | ${false} | ${false}
-    ${'abc'} | ${true}  | ${false}
-  `('clear button is disabled for value "$value" readonly=$readonly', async ({ value, readonly, disabled }) => {
-    // arrange
-    const { props } = await renderWidget(Widget, { value, readonly, disabled });
+  describe('TextareaWidget', () => {
+    it.each`
+      numberOfLines | expected
+      ${undefined}  | ${4}
+      ${6}          | ${6}
+      ${0}          | ${0}
+    `('is multiline with numberOfLines=$expected (option $numberOfLines)', async ({ numberOfLines, expected }) => {
+      // act
+      await renderWidget(TextareaWidget, { options: { numberOfLines } });
 
-    // act
-    await fireEvent.press(screen.getByLabelText('common:close'));
-
-    // assert
-    expect(screen.getByLabelText('common:close')).toBeDisabled();
-    expect(props.onChange).not.toHaveBeenCalled();
-  });
-});
-
-describe.each([
-  ['TextWidget', TextWidget],
-  ['TextareaWidget', TextareaWidget],
-] as [string, ComponentType<WidgetProps>][])('%s (dictation input)', (_name, Widget) => {
-  it('renders a whitespace-only value as an empty input', async () => {
-    // act
-    await renderWidget(Widget, { value: '   ' });
-
-    // assert
-    expect(getTextInput().props.value).toBe('');
+      // assert
+      expect(getTextInput().props.multiline).toBe(true);
+      expect(getTextInput().props.numberOfLines).toBe(expected);
+    });
   });
 
-  it('renders a value with surrounding spaces untouched', async () => {
-    // act
-    await renderWidget(Widget, { value: ' a ' });
+  describe('PasswordWidget', () => {
+    it('falls back to the translated "password" label when the label is hidden', async () => {
+      // act
+      await renderWidget(PasswordWidget, { label: 'Secret', hideLabel: true });
 
-    // assert
-    expect(getTextInput().props.value).toBe(' a ');
-  });
-});
+      // assert
+      expect(screen.getAllByText('common:password')).not.toHaveLength(0);
+    });
 
-describe('TextWidget', () => {
-  it('is single-line', async () => {
-    // act
-    await renderWidget(TextWidget);
+    it.each`
+      label
+      ${''}
+      ${'   '}
+      ${undefined}
+    `('falls back to the translated label for blank label $label', async ({ label }) => {
+      // act
+      await renderWidget(PasswordWidget, { label });
 
-    // assert
-    expect(getTextInput().props.multiline).toBeFalsy();
-  });
-});
+      // assert
+      expect(screen.getAllByText('common:password')).not.toHaveLength(0);
+    });
 
-describe('TextareaWidget', () => {
-  it.each`
-    numberOfLines | expected
-    ${undefined}  | ${4}
-    ${6}          | ${6}
-    ${0}          | ${0}
-  `('is multiline with numberOfLines=$expected (option $numberOfLines)', async ({ numberOfLines, expected }) => {
-    // act
-    await renderWidget(TextareaWidget, { options: { numberOfLines } });
+    it('masks the value until the eye icon is pressed', async () => {
+      // arrange
+      await renderWidget(PasswordWidget, { value: 'secret' });
+      expect(getTextInput().props.secureTextEntry).toBe(true);
 
-    // assert
-    expect(getTextInput().props.multiline).toBe(true);
-    expect(getTextInput().props.numberOfLines).toBe(expected);
-  });
-});
+      // act
+      await fireEvent.press(screen.getByLabelText('common:passwordInput.showPassword'));
 
-describe('PasswordWidget', () => {
-  it('falls back to the translated "password" label when the label is hidden', async () => {
-    // act
-    await renderWidget(PasswordWidget, { label: 'Secret', hideLabel: true });
+      // assert
+      expect(getTextInput().props.secureTextEntry).toBe(false);
+      expect(screen.getByLabelText('common:passwordInput.hidePassword')).toBeOnTheScreen();
+    });
 
-    // assert
-    expect(screen.getAllByText('common:password')).not.toHaveLength(0);
-  });
+    it('renders a whitespace-only value as is', async () => {
+      // act
+      await renderWidget(PasswordWidget, { value: '   ' });
 
-  it.each`
-    label
-    ${''}
-    ${'   '}
-    ${undefined}
-  `('falls back to the translated label for blank label $label', async ({ label }) => {
-    // act
-    await renderWidget(PasswordWidget, { label });
+      // assert
+      expect(getTextInput().props.value).toBe('   ');
+    });
 
-    // assert
-    expect(screen.getAllByText('common:password')).not.toHaveLength(0);
-  });
+    it('has no dictation clear button', async () => {
+      // act
+      await renderWidget(PasswordWidget, { value: 'secret' });
 
-  it('masks the value until the eye icon is pressed', async () => {
-    // arrange
-    await renderWidget(PasswordWidget, { value: 'secret' });
-    expect(getTextInput().props.secureTextEntry).toBe(true);
-
-    // act
-    await fireEvent.press(screen.getByLabelText('common:passwordInput.showPassword'));
-
-    // assert
-    expect(getTextInput().props.secureTextEntry).toBe(false);
-    expect(screen.getByLabelText('common:passwordInput.hidePassword')).toBeOnTheScreen();
-  });
-
-  it('renders a whitespace-only value as is', async () => {
-    // act
-    await renderWidget(PasswordWidget, { value: '   ' });
-
-    // assert
-    expect(getTextInput().props.value).toBe('   ');
-  });
-
-  it('has no dictation clear button', async () => {
-    // act
-    await renderWidget(PasswordWidget, { value: 'secret' });
-
-    // assert
-    expect(screen.queryByLabelText('common:close')).not.toBeOnTheScreen();
+      // assert
+      expect(screen.queryByLabelText('common:close')).not.toBeOnTheScreen();
+    });
   });
 });

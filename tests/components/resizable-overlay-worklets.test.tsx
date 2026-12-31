@@ -49,43 +49,45 @@ const nonWorkletCallsIn = (worklet: unknown): string[] =>
     .map(({ name }) => name)
     .filter((name) => !COVERAGE_COUNTER_PATTERN.test(name));
 
-describe('ResizableOverlayView worklets', () => {
-  it.each`
-    name                              | worklet
-    ${'fitOverlayToAspectRatio'}      | ${fitOverlayToAspectRatio}
-    ${'computeOverlayHandlePosition'} | ${computeOverlayHandlePosition}
-  `('$name only calls worklets', ({ worklet }) => {
-    // act
-    const nonWorkletCalls = nonWorkletCallsIn(worklet);
+describe('resizable-overlay-worklets', () => {
+  describe('ResizableOverlayView worklets', () => {
+    it.each`
+      name                              | worklet
+      ${'fitOverlayToAspectRatio'}      | ${fitOverlayToAspectRatio}
+      ${'computeOverlayHandlePosition'} | ${computeOverlayHandlePosition}
+    `('$name only calls worklets', ({ worklet }) => {
+      // act
+      const nonWorkletCalls = nonWorkletCallsIn(worklet);
 
-    // assert
-    expect(isWorklet(worklet)).toBe(true);
-    expect(nonWorkletCalls).toEqual([]);
-  });
+      // assert
+      expect(isWorklet(worklet)).toBe(true);
+      expect(nonWorkletCalls).toEqual([]);
+    });
 
-  it('the animated styles only call worklets', async () => {
-    // act
-    await renderWithProviders(
-      <ResizableOverlayView foregroundContent={<Text>front</Text>} backgroundContent={<Text>back</Text>} />
-    );
+    it('the animated styles only call worklets', async () => {
+      // act
+      await renderWithProviders(
+        <ResizableOverlayView foregroundContent={<Text>front</Text>} backgroundContent={<Text>back</Text>} />
+      );
 
-    // assert
-    expect(mockStyleUpdaters.length).toBeGreaterThanOrEqual(2);
-    expect(mockStyleUpdaters.every(isWorklet)).toBe(true);
-    expect(mockStyleUpdaters.flatMap(nonWorkletCallsIn)).toEqual([]);
-  });
+      // assert
+      expect(mockStyleUpdaters.length).toBeGreaterThanOrEqual(2);
+      expect(mockStyleUpdaters.every(isWorklet)).toBe(true);
+      expect(mockStyleUpdaters.flatMap(nonWorkletCallsIn)).toEqual([]);
+    });
 
-  it.each`
-    scenario                   | aspectRatio  | overlayHeight | expected
-    ${'no aspect ratio'}       | ${undefined} | ${100}        | ${{ height: 100 }}
-    ${'fits the container'}    | ${2}         | ${100}        | ${{ height: 100, width: 200 }}
-    ${'wider than container'}  | ${4}         | ${100}        | ${{ height: 75, width: 300 }}
-    ${'never below minHeight'} | ${30}        | ${100}        | ${{ height: 20, width: 300 }}
-  `('sizes the overlay: $scenario', ({ aspectRatio, overlayHeight, expected }) => {
-    // act
-    const size = fitOverlayToAspectRatio({ overlayHeight, containerWidth: 300, minHeight: 20, aspectRatio });
+    it.each`
+      scenario                   | aspectRatio  | overlayHeight | expected
+      ${'no aspect ratio'}       | ${undefined} | ${100}        | ${{ height: 100 }}
+      ${'fits the container'}    | ${2}         | ${100}        | ${{ height: 100, width: 200 }}
+      ${'wider than container'}  | ${4}         | ${100}        | ${{ height: 75, width: 300 }}
+      ${'never below minHeight'} | ${30}        | ${100}        | ${{ height: 20, width: 300 }}
+    `('sizes the overlay: $scenario', ({ aspectRatio, overlayHeight, expected }) => {
+      // act
+      const size = fitOverlayToAspectRatio({ overlayHeight, containerWidth: 300, minHeight: 20, aspectRatio });
 
-    // assert
-    expect(size).toStrictEqual(expected);
+      // assert
+      expect(size).toStrictEqual(expected);
+    });
   });
 });

@@ -23,30 +23,32 @@ const collectStyles = (node: SvgNode | string): [string, object | undefined][] =
   return [[node.tag, node.style], ...(node.children ?? []).flatMap(collectStyles)];
 };
 
-// react-native-svg resolves these selectors through css-select and css-what, which package.json can override. habit-hooks-disable non-essential-comment
-describe('react-native-svg CSS selectors', () => {
-  it('applies class, child, id, sibling, list and attribute selectors', () => {
-    // arrange
-    const styles: [string, object | undefined][] = [];
-    const inlineThenCollect = (document: unknown) => {
-      const result = (inlineStyles as (input: unknown) => unknown)(document);
-      styles.push(...collectStyles(document as SvgNode));
-      return result;
-    };
+describe('svg-css-selectors', () => {
+  // react-native-svg resolves these selectors through css-select and css-what, which package.json can override. habit-hooks-disable non-essential-comment
+  describe('react-native-svg CSS selectors', () => {
+    it('applies class, child, id, sibling, list and attribute selectors', () => {
+      // arrange
+      const styles: [string, object | undefined][] = [];
+      const inlineThenCollect = (document: unknown) => {
+        const result = (inlineStyles as (input: unknown) => unknown)(document);
+        styles.push(...collectStyles(document as SvgNode));
+        return result;
+      };
 
-    // act
-    parse(SVG, inlineThenCollect as never);
+      // act
+      parse(SVG, inlineThenCollect as never);
 
-    // assert
-    expect(styles).toEqual([
-      ['svg', undefined],
-      ['style', undefined],
-      ['path', { fill: 'red', stroke: 'pink' }],
-      ['g', undefined],
-      ['circle', undefined],
-      ['rect', { fill: 'blue', strokeWidth: '3' }],
-      ['rect', { stroke: 'green' }],
-      ['ellipse', { fill: 'tan', stroke: 'pink', opacity: '0.2' }],
-    ]);
+      // assert
+      expect(styles).toEqual([
+        ['svg', undefined],
+        ['style', undefined],
+        ['path', { fill: 'red', stroke: 'pink' }],
+        ['g', undefined],
+        ['circle', undefined],
+        ['rect', { fill: 'blue', strokeWidth: '3' }],
+        ['rect', { stroke: 'green' }],
+        ['ellipse', { fill: 'tan', stroke: 'pink', opacity: '0.2' }],
+      ]);
+    });
   });
 });

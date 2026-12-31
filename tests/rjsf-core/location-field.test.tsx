@@ -29,7 +29,7 @@ beforeEach(() => {
   jest.mocked(Location.watchPositionAsync).mockResolvedValue({ remove: jest.fn() } as never);
 });
 
-describe('LocationField', () => {
+describe('location-field', () => {
   describe('label', () => {
     it.each`
       title         | required | expected

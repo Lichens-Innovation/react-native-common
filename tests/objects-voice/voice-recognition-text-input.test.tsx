@@ -76,7 +76,7 @@ afterEach(() => {
   setOnDeviceSpeechEngine(null);
 });
 
-describe('VoiceRecognitionTextInput', () => {
+describe('voice-recognition-text-input', () => {
   describe('idle', () => {
     it('shows the value and the label, with the microphone icon', async () => {
       // act
