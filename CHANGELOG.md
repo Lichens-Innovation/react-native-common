@@ -1,3 +1,9 @@
+## [5.0.4](https://github.com/Lichens-Innovation/react-native-common/compare/v5.0.3...v5.0.4) (2026-12-31)
+
+### Bug Fixes
+
+* **licences:** split licence keys on last @ in parseLicenceData ([#95](https://github.com/Lichens-Innovation/react-native-common/issues/95)) ([117a230](https://github.com/Lichens-Innovation/react-native-common/commit/117a230b9e774d8f0c43b90fbb5899189b0e79b1))
+
 ## [5.0.3](https://github.com/Lichens-Innovation/react-native-common/compare/v5.0.2...v5.0.3) (2026-12-31)
 
 ### Bug Fixes
